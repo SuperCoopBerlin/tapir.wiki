@@ -48,3 +48,4 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
   * Scheduled tasks with Celery
   * Sending emails
   * Keeping track of changes with LogEntry models
+  * Translations

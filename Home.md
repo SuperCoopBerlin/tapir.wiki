@@ -13,7 +13,7 @@ In order to work toward those goals, we intend to document how to develop, test,
 
 Linked with the documentation on Tapir development are two other user groups : data analysis and member office. Ideally, we would find a way to avoid repeated work and inconsistencies between these documentations. However, in order to help the current dev team members faster, I suggest that we work toward that goal in a second step.
 
-An overview of previous documentation effort is available on [this page](https://github.com/SuperCoopBerlin/tapir/wiki/Already-existing-documentation).
+An overview of previous documentation efforts is available on [this page](https://github.com/SuperCoopBerlin/tapir/wiki/Already-existing-documentation).
 
 # Outline proposal
 

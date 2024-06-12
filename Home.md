@@ -49,3 +49,4 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
   * Sending emails
   * Keeping track of changes with LogEntry models
   * Translations
+  * Deployment (meeting on the 25.06.24: https://supercoopberlin.slack.com/archives/CHNUD32JJ/p1717685190055969)

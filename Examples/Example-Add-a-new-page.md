@@ -66,4 +66,4 @@ Then, in our `about.html`, we can add:
 
 [1]: There are also "function based views", but in Tapir we almost always use "class based views"
 
-[2]: That's `[YOUR_APP]` twice, it's the recommended way to organize the folder structure. See "Template namespacing" under [this paragrage](https://docs.djangoproject.com/en/3.2/intro/tutorial03/#write-views-that-actually-do-something)
+[2]: That's `[YOUR_APP]` twice, it's the recommended way to organize the folder structure. See "Template namespacing" under [this paragraphe](https://docs.djangoproject.com/en/3.2/intro/tutorial03/#write-views-that-actually-do-something)

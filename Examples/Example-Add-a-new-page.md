@@ -11,7 +11,7 @@ This is the simplest example because it is just a static page : it doesn't conta
 
 ## Getting started - the minimum code you need to render a page
 ### The view class
-Within Django, pages are called Views. The first step is create a class[^1] that inherits from View:
+Within Django, pages are called Views. The first step is create a class<sup>1</sup> that inherits from View:
 ```Python
 class AboutView(TemplateView):
     template_name = "coop/about.html"
@@ -22,7 +22,7 @@ Views are defined under `tapir/[YOUR_APP]/views`, where views is either a file o
 There are many different kinds of view. Most of them have a template, but since our example only has a template it's called `TemplateView`.
 
 ### The template
-Template files are under `tapir/[YOUR_APP]/templates/[YOUR_APP]/[YOUR_TEMPLATE].html`[^2].
+Template files are under `tapir/[YOUR_APP]/templates/[YOUR_APP]/[YOUR_TEMPLATE].html`<sup>2</sup>.
 
 While template files use the `.html` extension, they are actually a bit more than just HTML. 
 The full documentation is [here](https://docs.djangoproject.com/en/3.2/ref/templates/language/), 
@@ -64,6 +64,6 @@ Then, in our `about.html`, we can add:
 <div>The number of members is: {% number_of_members %}</div>
 ```
 
-[^1]: There are also "function based views", but in Tapir we almost always use "class based views"
+[1]: There are also "function based views", but in Tapir we almost always use "class based views"
 
-[^2]: That's `[YOUR_APP]` twice, it's the recommended way to organize the folder structure. See "Template namespacing" under [this paragrage](https://docs.djangoproject.com/en/3.2/intro/tutorial03/#write-views-that-actually-do-something)
+[2]: That's `[YOUR_APP]` twice, it's the recommended way to organize the folder structure. See "Template namespacing" under [this paragrage](https://docs.djangoproject.com/en/3.2/intro/tutorial03/#write-views-that-actually-do-something)

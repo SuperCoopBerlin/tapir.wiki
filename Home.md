@@ -52,3 +52,4 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
   * Deployment (meeting on the 25.06.24: https://supercoopberlin.slack.com/archives/CHNUD32JJ/p1717685190055969)
   * How to get informed when errors happen on production (receive an email with the stacktrace automatically)
   * How to use GitHub, where to look for stuff...
+  * Poetry/Python packages: how to install them and how to decide which should get installed. How to install them locally and on the server.

@@ -18,4 +18,10 @@ Creating a ShareOwner consists of several operations, as we can see in `tapir.co
 
 You'll probably want to wrap at least part of your data-manipulating views with `with transaction.atomic():` or `@transaction.atomic`.
 
-# As much as possible, avoid deleting data.
+# Avoid deleting data
+You may have noticed that after creating the `ShareOwner`, we don't delete the `DraftUser` but instead fill the `DraftUser.share_owner` field. Since all the informations are copied from `DraftUser` to `ShareOwner`, we should not need the `DraftUser` and could delete it. However, experience has shown that we often want to look at the history of changes, for example to fix an error or to explain why the current state is as it is. 
+
+That's why, as much as possible, we should avoid deleting database objects and instead mark them as deleted with a "deleted" or "end_date" field.
+This principle is not well applied yet in Tapir at the time of writing. 
+
+# User information fields are duplicated in several models

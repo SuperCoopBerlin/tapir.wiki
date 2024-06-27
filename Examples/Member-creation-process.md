@@ -43,7 +43,7 @@ Many of our forms look the same with a card containing the form fields and a sav
 
 The interesting part of our template is `{% bootstrap_form form %}`: this will generate our HTML fields automatically, with the name, help text, validation... coming from our form class and our model. This saves a lot of time compared to writing all the fields manually and ensures that template and form are synchronized. For complex cases you may need to write the HTML yourself, but try to use the generic `bootstrap form` as much as possible.
 
-#### Permissions
+### Permissions
 It's important to be careful about who can see or modify data.
 Our `DraftUserCreateView` inherints from `PermissionRequiredMixin`, which allows use to set the `permission_required` class variable. 
 More on permissions

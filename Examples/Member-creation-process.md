@@ -34,6 +34,8 @@ Django model classes basically represent database tables. Django automatically g
 
 Model classes are defined in `tapir/[YOUR_APP]/models.py`.
 
+See [Making queries](https://docs.djangoproject.com/en/3.2/topics/db/queries/) to learn how to communicate with the database.
+
 # Migrations
 Migrations are script that Django can generate automatically that update the database so that it's tables fit our models. 
 In our docker setup we generate migrations with 

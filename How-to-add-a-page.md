@@ -16,7 +16,7 @@ This is the simplest example because it is just a static page : it doesn't conta
 
 ## Getting started - the minimum code you need to render a page
 ### The view class
-Within Django, pages are called Views. The first step is create a class<sup>1</sup> that inherits from View:
+In Django, pages are called Views. The first step is create a class<sup>1</sup> that inherits from View:
 ```Python
 class AboutView(TemplateView):
     template_name = "coop/about.html"

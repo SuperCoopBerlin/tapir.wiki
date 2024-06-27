@@ -20,6 +20,7 @@ From the user's point of view, there are 3 steps to creating a member.
 From our point of view, the process is a bit more complex. Let's go through it step by step and explain things as we encounter them.
 1. [Create the applicant](https://github.com/SuperCoopBerlin/tapir/wiki/Member-creation-1-of-3-%E2%80%90-Creating-an-Applicant)
 2. [Create the member](https://github.com/SuperCoopBerlin/tapir/wiki/Member-creation-2-of-3-%E2%80%90-Creating-an-Member)
+3. Create the Tapir account: not written yet
 
 # Model classes
 Django model classes basically represent database tables. Django automatically generates the tables to fit our models, does the conversion from database to python objects, and handles selection, filtering, updating... on the python side. So we never have to write SQL code directly!

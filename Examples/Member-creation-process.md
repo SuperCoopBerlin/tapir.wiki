@@ -5,4 +5,4 @@
 * Migrations
 
 # External documentation
-* The official Django tutorial on models: https://github.com/SuperCoopBerlin/tapir/wiki/How-to-add-a-page
+* The official Django tutorial on models: https://docs.djangoproject.com/en/3.2/intro/tutorial02/#creating-models

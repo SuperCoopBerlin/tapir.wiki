@@ -30,7 +30,7 @@ but it's basically normal HTML with `{% %}` blocks on top. Those `{% %}` can acc
 For example in our `coop/about.html` example, there is a title set as `{% translate "Latest changes" %}`.
 
 ### The URL
-We now have our simple view that can render our simple template. Now we need to link that view to an URL.
+We now have our simple view that can render our simple template. Next we need to link that view to an URL.
 This is done in `tapir/[YOUR_APP]/urls.py` and looks like this:
 ```Python
 urlpatterns = [

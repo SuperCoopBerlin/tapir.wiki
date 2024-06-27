@@ -48,6 +48,13 @@ It's important to be careful about who can see or modify data.
 Our `DraftUserCreateView` inherints from `PermissionRequiredMixin`, which allows use to set the `permission_required` class variable. 
 More on permissions
 
+### Other interesting views on `DraftUser`
+`DraftUserUpdateView` and `DraftUserDeleteView` are other examples of generic views on `DraftUser`. 
+`DraftUserListView` is more complex but is our shortest example for ListViews
+
+## Creating a ShareOwner
+
+
 # Model classes
 Django model classes basically represent database tables. Django automatically generates the tables to fit our models, does the conversion from database to python objects, and handles selection, filtering, updating... on the python side. So we never have to write SQL code directly!
 

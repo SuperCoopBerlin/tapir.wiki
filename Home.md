@@ -36,8 +36,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
     * Setup your IDE
   * Learn by example: walking through the most common used features to understand how they are setup
     * Examples:
-      * The simplest page is the "about" page: https://members.supercoop.de/coop/about
-        * [Here](https://github.com/SuperCoopBerlin/tapir/wiki/Example-Add-a-new-page)
+      * [How to add a page](https://github.com/SuperCoopBerlin/tapir/wiki/Example-Add-a-new-page)
       * How are members created?
       * How do shift attendances work? From a member registering to a shift to the member office confirming attendance and the member's score updating.
     * Points that we should make sure are described in the examples:

@@ -5,8 +5,9 @@
 * Migrations
 
 # External documentation
-* The official Django tutorial on models: https://docs.djangoproject.com/en/3.2/intro/tutorial02/#creating-models
-* The official Django documentation on authentication: https://docs.djangoproject.com/en/3.2/topics/auth/default/#the-loginrequiredmixin-mixin, in particular [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/#the-loginrequired-mixin) and [PermissionRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/#the-permissionrequiredmixin-mixin)
+* Tutorial on models: https://docs.djangoproject.com/en/3.2/intro/tutorial02/#creating-models
+* Documentation on authentication: https://docs.djangoproject.com/en/3.2/topics/auth/default/#the-loginrequiredmixin-mixin, in particular [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/#the-loginrequired-mixin) and [PermissionRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/#the-permissionrequiredmixin-mixin)
+* Documentation on migrations: https://docs.djangoproject.com/en/3.2/topics/migrations/
 
 # The process from a user's point of view
 From the user's point of view, there are 3 steps to creating a member. 
@@ -26,10 +27,24 @@ DraftUser.last_name # The field definition
 a_draft_user = DraftUser.objects.get(id=1234)
 a_draft_user.last_name # The last name of this draft user
 ```
+When we create a new model or update it, the database is not updated automatically, we need to run [migrations](https://github.com/SuperCoopBerlin/tapir/wiki/Member-creation-process#migrations) first. 
 
 # Model classes
 Django model classes basically represent database tables. Django automatically generates the tables to fit our models, does the conversion from database to python objects, and handles selection, filtering, updating... on the python side. So we never have to write SQL code directly!
 The classes are defined in `tapir/[YOUR_APP]/models.py`.
 
 # Migrations
-blaaa
+Migrations are script that Django can generate automatically that update the database so that it's tables fit our models. 
+In our docker setup we generate migrations with 
+```sh
+docker compose exec web poetry run python manage.py makemigrations
+```
+and then run them with
+```sh
+docker compose exec web poetry run python manage.py migrate
+```
+When we deploy to the test or the production server, the deployment script applies migrations automatically.
+## The LDAP-migration bug
+There is a bug in the library we use to connect to LDAP that creates invalid migrations in the accounts app when we run `makemigrations`. Those migrations must be deleted before running `migrate` and should not be commited.
+If you only all your changes are outside the accounts app, you can delete the generated file (it's under `tapir/accounts/migrations/[...].py`).
+If you also did changes inside the migration app, the same file will have the invalid migrations and your migrations. You'll have to edit it to remove the undesired changes.

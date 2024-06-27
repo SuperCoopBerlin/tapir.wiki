@@ -19,8 +19,17 @@ From the user's point of view, there are 3 steps to creating a member.
 From our point of view, the process is a bit more complex. Let's go through it step by step and explain things as we encounter them.
 
 ## Creating a DraftUser
-First we need to define what a DraftUser is. For that, we need to write it's model class.
+### The model
+First we need to define what a `DraftUser` is. For that, we need to write it's [model class](https://github.com/SuperCoopBerlin/tapir/wiki/Member-creation-process#model-classes). If you look at `tapir.coop.models.DraftUser`, you'll see the field definitions as _class variables_. If you later access a DraftUser instance, it'll have _instance variables_ with the same name. 
+```python
+DraftUser.last_name # The field definition
+a_draft_user = DraftUser.objects.get(id=1234)
+a_draft_user.last_name # The last name of this draft user
+```
 
 # Model classes
 Django model classes basically represent database tables. Django automatically generates the tables to fit our models, does the conversion from database to python objects, and handles selection, filtering, updating... on the python side. So we never have to write SQL code directly!
 The classes are defined in `tapir/[YOUR_APP]/models.py`.
+
+# Migrations
+blaaa

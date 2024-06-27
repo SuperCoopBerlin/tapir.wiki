@@ -25,3 +25,8 @@ That's why, as much as possible, we should avoid deleting database objects and i
 This principle is not well applied yet in Tapir at the time of writing. 
 
 # User information fields are duplicated in several models
+When we create the `ShareOwner` (and later when we'll create the `TapirUser`), we copy the personal information from the existing object to the new one. See `copy_user_info` in `tapir.coop.views.draftuser.create_share_owner_and_shares_from_draft_user`. This is not ideal because it makes it unclear where the information should be fetched from and could lead to inconsistent data between to corresponding objects. 
+
+To mitigate this risk:
+* We empty the fields from the old object when copying to a new one. This makes errors more visible when fetching data from an old object, compared to showing potentially outdated data.
+* We call `DraftUser/ShareOwner/TapirUser.get_info()` before accessing any personal information, which gives us the correct object to fetch from.

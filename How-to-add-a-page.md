@@ -1,19 +1,19 @@
-## In this example
+# In this example
 * Defining URLs
 * Work with view
 * Dynamic content with context data
 
-## External documentation
+# External documentation
  - The official tutorial on Django view : https://docs.djangoproject.com/en/3.2/intro/tutorial03/
 
-## Our simplest example : the About page
+# Our simplest example : the About page
 Before you can render even a very simple page, there are several steps you need to go through.
 In this example, we'll look at the [About page](https://members.supercoop.de/coop/about) 
 and all the parts that are needed for it to be accessible.
 This is the simplest example because it is just a static page : it doesn't contain any logic and just renders a static HTML page.
 
-## Getting started - the minimum code you need to render a page
-### The view class
+# Getting started - the minimum code you need to render a page
+## The view class
 In Django, pages are called Views. The first step is create a class<sup>1</sup> that inherits from View:
 ```Python
 class AboutView(TemplateView):
@@ -24,7 +24,7 @@ Views are defined under `tapir/[YOUR_APP]/views`, where views is either a file o
 
 There are many different kinds of view. Most of them have a template, but since our example only has a template it's called `TemplateView`.
 
-### The template
+## The template
 Template files are under `tapir/[YOUR_APP]/templates/[YOUR_APP]/[YOUR_TEMPLATE].html`<sup>2</sup>.
 
 While template files use the `.html` extension, they are actually a bit more than just HTML. 
@@ -32,7 +32,7 @@ The full documentation is [here](https://docs.djangoproject.com/en/3.2/ref/templ
 but it's basically normal HTML with `{% %}` blocks on top. Those `{% %}` can access and format data sent by the view class.
 For example in our `coop/about.html` example, there is a title set as `{% translate "Latest changes" %}`.
 
-### The URL
+## The URL
 We now have our simple view that can render our simple template. Next we need to link that view to an URL.
 This is done in `tapir/[YOUR_APP]/urls.py` and looks like this:
 ```Python
@@ -51,7 +51,7 @@ You can then access the page under `localhost:8000/[YOUR_APP]/about`.
 And that's it! With those 3 elements (view class, template, url), you have the minimum steps to create a new page.
 
 
-### Dynamic templates with context data
+# Dynamic templates with context data
 Our about page example is static: the content of the page is always the same.
 Most interesting pages need to display dynamic values depending on the state of the app.
 This is done with the `get_context_data` method, that you can define on most class based views.

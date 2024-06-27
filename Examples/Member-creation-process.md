@@ -31,7 +31,8 @@ When we create a new model or update it, the database is not updated automatical
 
 # Model classes
 Django model classes basically represent database tables. Django automatically generates the tables to fit our models, does the conversion from database to python objects, and handles selection, filtering, updating... on the python side. So we never have to write SQL code directly!
-The classes are defined in `tapir/[YOUR_APP]/models.py`.
+
+Model classes are defined in `tapir/[YOUR_APP]/models.py`.
 
 # Migrations
 Migrations are script that Django can generate automatically that update the database so that it's tables fit our models. 

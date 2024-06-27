@@ -49,7 +49,7 @@ And that's it! With those 3 elements (view class, template, url), you have the m
 
 
 ### Dynamic templates with context data
-Our about page example is static: the content of the page is always the page.
+Our about page example is static: the content of the page is always the same.
 Most interesting pages need to display dynamic values depending on the state of the app.
 This is done with the `get_context_data` method, that you can define on most class based views.
 For example, if we wanted to add the number of members to our About page, we would add the following method to our `AboutView` page:

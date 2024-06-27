@@ -43,6 +43,11 @@ Many of our forms look the same with a card containing the form fields and a sav
 
 The interesting part of our template is `{% bootstrap_form form %}`: this will generate our HTML fields automatically, with the name, help text, validation... coming from our form class and our model. This saves a lot of time compared to writing all the fields manually and ensures that template and form are synchronized. For complex cases you may need to write the HTML yourself, but try to use the generic `bootstrap form` as much as possible.
 
+#### Permissions
+It's important to be careful about who can see or modify data.
+Our `DraftUserCreateView` inherints from `PermissionRequiredMixin`, which allows use to set the `permission_required` class variable. 
+More on permissions
+
 # Model classes
 Django model classes basically represent database tables. Django automatically generates the tables to fit our models, does the conversion from database to python objects, and handles selection, filtering, updating... on the python side. So we never have to write SQL code directly!
 
@@ -68,3 +73,11 @@ There is a bug in the library we use to connect to LDAP that creates invalid mig
 If you only all your changes are outside the accounts app, you can delete the generated file (it's under `tapir/accounts/migrations/[...].py`).
 
 If you also did changes inside the migration app, the same file will have the invalid migrations and your migrations. You'll have to edit it to remove the undesired changes.
+
+# Permissions
+The `PERMISSIONS` map in `tapir/settings.py` defines which group of users has which permission. 
+Which user belongs to which group is done with LDAP (doc on that not done yet).
+
+Permissions are usually defined with the `PermissionRequiredMixin`. We can then either:
+* Define a `permission_required` class variable on our view (either a single permission or a list)
+* Define a `get_permission_required` that returns which permissions are required. This is typically used for pages where the required permission depends on who is accessing the page: the member's page doesn't need any permission if accessed by the member themselves, but does need a permission when accessing another member's page. See `tapir.accounts.views.TapirUserDetailView.get_permission_required`

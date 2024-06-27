@@ -17,7 +17,7 @@ In the `CreateView` view we define the relevant model and the form class to use.
 In the class form (`tapir.coop.forms.DraftUserForm` in our example), for the fields listed under `Meta.fields`, Django will pick the appropriate type of input field automatically. If we need to add fields that are not in the model, we can define extra fields as class variables. To force Django to use a specific input field for a model field, we can use `Meta.widgets`
 
 ## Form templates
-Many of our forms look the same with a card containing the form fields and a save button, so we have a TapirFormMixin that uses a generic template. We only need to define the page title and card title in `DraftUserForm.get_context_data()`.
+Many of our forms look the same with a card containing the form fields and a save button, so we have a `TapirFormMixin` that uses a generic template. We only need to define the page title and card title in `DraftUserForm.get_context_data()`.
 
 The interesting part of our template is `{% bootstrap_form form %}`: this will generate our HTML fields automatically, with the name, help text, validation... coming from our form class and our model. This saves a lot of time compared to writing all the fields manually and ensures that template and form are synchronized. For complex cases you may need to write the HTML yourself, but try to use the generic `bootstrap form` as much as possible.
 

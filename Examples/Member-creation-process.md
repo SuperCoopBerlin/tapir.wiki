@@ -81,3 +81,6 @@ Which user belongs to which group is done with LDAP (doc on that not done yet).
 Permissions are usually defined with the `PermissionRequiredMixin`. We can then either:
 * Define a `permission_required` class variable on our view (either a single permission or a list)
 * Define a `get_permission_required` that returns which permissions are required. This is typically used for pages where the required permission depends on who is accessing the page: the member's page doesn't need any permission if accessed by the member themselves, but does need a permission when accessing another member's page. See `tapir.accounts.views.TapirUserDetailView.get_permission_required`
+
+## LoginRequiredMixin
+By requiring permissions, we also technically require the user to be logged in. However, if we only use `PermissionRequiredMixin`, a logged-out user trying to access a private page will get an error page. By using `LoginRequiredMixin` before `PermissionRequiredMixin`, we redirect them to the login page instead.

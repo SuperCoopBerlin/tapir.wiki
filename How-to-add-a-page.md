@@ -1,6 +1,6 @@
 # In this example
 * Defining URLs
-* Work with view
+* Working with views
 * Dynamic content with context data
 
 # External documentation

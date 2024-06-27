@@ -12,5 +12,10 @@ They look like [this](https://github.com/SuperCoopBerlin/tapir/assets/464065/e67
 The base template is responsible for displaying those messages, see [bootstrap_messages](https://github.com/SuperCoopBerlin/tapir/blob/7ff3fbc668a923a03b2cca57f24564f320a547ad/tapir/core/templates/core/base.html#L104).
 
 # Atomic transactions
+Creating a DraftUser consists of only one database operation. That means that if that operation fails, whatever the reason, the object won't be created. That's the behaviour we want.
+
+Creating a ShareOwner consists of several operations, as we can see in `tapir.coop.views.draftuser.CreateShareOwnerFromDraftUserView.get` and `tapir.coop.views.draftuser.create_share_owner_and_shares_from_draft_user`. This is dangerous because if an error happens in between two operations, we could end up with invalid data in our database. To avoid this risk, we use `with transaction.atomic():` if any error happens inside the `with`, any change that has been applied since the beginning of the transaction will be rolled back. 
+
+You'll probably want to wrap at least part of your data-manipulating views with `with transaction.atomic():` or `@transaction.atomic`.
 
 # As much as possible, avoid deleting data.

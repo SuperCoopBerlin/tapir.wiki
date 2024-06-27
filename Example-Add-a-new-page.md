@@ -1,4 +1,9 @@
-# Add a new page - Working with Django Views
+# How to add a page
+
+## In this example
+* Defining URLs
+* Work with view
+* Dynamic content with context data
 
 ## External documentation
  - The official tutorial on Django view : https://docs.djangoproject.com/en/3.2/intro/tutorial03/

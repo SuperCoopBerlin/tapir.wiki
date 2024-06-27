@@ -33,9 +33,9 @@ When we create a new model or update it, the database is not updated automatical
 Now that we defined our model, we want to let the member office create `DraftUser`s. For that, we define a view: `tapir.coop.views.draftuser.DraftUserCreateView`. It has several new elements, let's focus on `CreateView` and `DraftUserForm` first.
 
 `CreateView` is one of the [generic views](https://docs.djangoproject.com/en/3.2/ref/class-based-views/#built-in-class-based-views-api) offered by Django. A standard GET request to that view will show the form, a POST request will create the corresponding model.
-
 In the `CreateView` view we define the relevant model and the form class to use. 
-In the class form (`tapir.coop.forms.DraftUserForm` here), for the fields listed under `Meta.fields`, Django will pick the appropriate type of input field automatically. If we need to add fields that are not in the model, we can define extra fields as class variables. To force Django to use a specific input field for a model field, we can use `Meta.widgets`
+
+In the class form (`tapir.coop.forms.DraftUserForm` in our example), for the fields listed under `Meta.fields`, Django will pick the appropriate type of input field automatically. If we need to add fields that are not in the model, we can define extra fields as class variables. To force Django to use a specific input field for a model field, we can use `Meta.widgets`
 
 # Model classes
 Django model classes basically represent database tables. Django automatically generates the tables to fit our models, does the conversion from database to python objects, and handles selection, filtering, updating... on the python side. So we never have to write SQL code directly!

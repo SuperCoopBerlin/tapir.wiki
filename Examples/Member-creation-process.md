@@ -44,7 +44,10 @@ and then run them with
 docker compose exec web poetry run python manage.py migrate
 ```
 When we deploy to the test or the production server, the deployment script applies migrations automatically.
+
 ## The LDAP-migration bug
 There is a bug in the library we use to connect to LDAP that creates invalid migrations in the accounts app when we run `makemigrations`. Those migrations must be deleted before running `migrate` and should not be commited.
+
 If you only all your changes are outside the accounts app, you can delete the generated file (it's under `tapir/accounts/migrations/[...].py`).
+
 If you also did changes inside the migration app, the same file will have the invalid migrations and your migrations. You'll have to edit it to remove the undesired changes.

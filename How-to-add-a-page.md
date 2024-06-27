@@ -1,5 +1,3 @@
-# How to add a page
-
 ## In this example
 * Defining URLs
 * Work with view

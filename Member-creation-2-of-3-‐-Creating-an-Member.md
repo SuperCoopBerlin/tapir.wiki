@@ -1,5 +1,7 @@
 When an applicant signs their membership agreement, they are officially a member of the cooperative. Members, current past or future, are represented by the `ShareOwner` model. The `CreateShareOwnerFromDraftUserView` handles the transition from `DraftUser` to `ShareOwner` and has a few interesting features.
 
+The button is create the member is on the applicant's detail page: `DraftUserDetailView`
+
 # Summary of what the view does
 `CreateShareOwnerFromDraftUserView` goes through the following steps:
 * Checks that the member can be created: `draft_user.can_create_user()`

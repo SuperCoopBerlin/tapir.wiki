@@ -5,7 +5,7 @@ When an applicant signs their membership agreement, they are officially a member
 * Checks that the member can be created: `draft_user.can_create_user()`
 * Displays a message explaining why it can't be created if necessary: `messages.error(...)`
 * Creates the member objects and the appropriate number of share objects: `create_share_owner_and_shares_from_draft_user()`
-* Links the `DraftUser` to the new `ShareOwner`, thus marking the DraftUser as `done`: `draft_user.share_owner = share_owner`
+* Links the `DraftUser` to the new `ShareOwner`, thus marking the `DraftUser` as `done`: `draft_user.share_owner = share_owner`
 * Creates a `NewMembershipsForAccountingRecap` object. Once a week a report of the new memberships is sent to the accounting team (see `tapir/coop/management/commands/send_accounting_recap.py`)
 * Sends an email to the member, the content depending on wether the new member is investing or not:
 ```python

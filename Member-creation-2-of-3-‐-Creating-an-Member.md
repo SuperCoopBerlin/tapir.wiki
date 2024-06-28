@@ -1,4 +1,21 @@
-When an applicant signs their membership agreement, they are officially a member of the cooperative. Members, current past or future, are represented by the `ShareOwner` model. The `CreateShareOwnerFromDraftUserView` has a few interesting features.
+When an applicant signs their membership agreement, they are officially a member of the cooperative. Members, current past or future, are represented by the `ShareOwner` model. The `CreateShareOwnerFromDraftUserView` handles the transition from `DraftUser` to `ShareOwner` and has a few interesting features.
+
+# Summary of what the view does
+`CreateShareOwnerFromDraftUserView` goes through the following steps:
+* Checks that the member can be created: `draft_user.can_create_user()`
+* Displays a message explaining why it can't be created if necessary: `messages.error(...)`
+* Creates the member objects and the appropriate number of share objects: `create_share_owner_and_shares_from_draft_user()`
+* Links the `DraftUser` to the new `ShareOwner`, thus marking the DraftUser as `done`: `draft_user.share_owner = share_owner`
+* Creates a `NewMembershipsForAccountingRecap` object. Once a week a report of the new memberships is sent to the accounting team (see `tapir/coop/management/commands/send_accounting_recap.py`)
+* Sends an email to the member, the content depending on wether the new member is investing or not:
+```python
+email = (
+    MembershipConfirmationForInvestingMemberEmail
+    if share_owner.is_investing
+    else MembershipConfirmationForActiveMemberEmail
+)(share_owner=share_owner)
+email.send_to_share_owner(actor=request.user, recipient=share_owner)
+```
 
 # Never trust user input
 The button to create a member from an applicant is in the [DraftUser detail template](https://github.com/SuperCoopBerlin/tapir/blob/7ff3fbc668a923a03b2cca57f24564f320a547ad/tapir/coop/templates/coop/draftuser_detail.html). This button is disabled if the member cannot be created yet, typically if the membership agreement has not been signed yet, so for normal, innocent users it is not possible to access `CreateShareOwnerFromDraftUserView` if the member cannot be created. However, it is still very important to check that the member can be created in the view: the button can be enabled with the browser dev tools, another user could have created a member at the same time from a different machine, a malicious user could try to manipulate our data...

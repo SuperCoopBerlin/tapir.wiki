@@ -58,3 +58,6 @@ ldap_user = LdapPerson(uid=self.username)
 This line only creates the object in Django's memory, it is not persited to the database yet. That happens a bit further with `ldap_user.save()`
 
 At the time of writing the documentation on LDAP is not written yet. In short. LDAP handles user authentificaton outside of Django. This allows us to use the same account for Tapir, the Wiki, Metabase... because they all connect to LDAP
+
+## The member must set their own password
+We created the account, but it currently doesn't have a password. The member receives an email (`TapirAccountCreatedEmail`) that behaves like a password-reset email. See these [lines](https://github.com/SuperCoopBerlin/tapir/blob/7ff3fbc668a923a03b2cca57f24564f320a547ad/tapir/coop/templates/coop/email/tapir_account_created.body.html#L24-L33).

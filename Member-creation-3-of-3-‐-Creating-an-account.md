@@ -45,3 +45,16 @@ models.signals.post_save.connect(create_shift_user_data, sender=TapirUser)
 While signals are sometimes useful (in our case they allow the shift app to do somethig without creating a dependency inside the coop app), they are easy to overlook as illustrated here: nothing in the `CreateUserFromShareOwnerView` shows that a `ShiftUserData` gets created. So they should only be used when strictly necessary.
 
 Another pitfall with signals is with that they are not always called when you would expect it. Namelly, if we created many `TapirUser`s with `TapirUser.objects.bulk_create(...)`, our post_save signal would not get called. Similarly, if you update several objects with `Model.objects.update(...)`, signals would not get called.
+
+## An LDAP object gets created
+For this we have to notice that `TapirUser` inherits from `LdapUser`, which overrides the `save()` function that comes with Django's `Model`.
+
+The library we use to connect to LDAP (`django-ldapdb`) allows us to define models such as `LdapPerson` and `LdapGroup` that behave almost like normal Django models, except that fetching and saving happens relatively to LDAP's database instead of the usual one Django connects to.
+
+It's a bit hidden in `tapir.accounts.models.LdapUser.save` but we can see that an LdapPerson object gets created for our user if there is none yet:
+```python
+ldap_user = LdapPerson(uid=self.username)
+```
+This line only creates the object in Django's memory, it is not persited to the database yet. That happens a bit further with `ldap_user.save()`
+
+At the time of writing the documentation on LDAP is not written yet. In short. LDAP handles user authentificaton outside of Django. This allows us to use the same account for Tapir, the Wiki, Metabase... because they all connect to LDAP

@@ -4,7 +4,9 @@ The button to create the account is on the member's page (`ShareOwnerDetailView`
 
 This view is does not have a form class but instead has the form information built-in with the `fields` class variable.
 
-It's code is fairly short but quite a lot is actually happening. The interesting part is inside `form_valid()`, which is called once the form has been confirmed valid, so that's when we know we can perform the relevant actions. Here are the steps:
+It's code is fairly short but quite a lot is actually happening. The interesting part is inside `form_valid()`, which is called once the form has been confirmed valid, so that's when we know we can perform the relevant actions. 
+# What happens in the view, the visible part
+A simple summary of what we can directly see happening inside the view:
 1. Link the ShareOwner to the TapirUser. We can already blank the info fields because their value has been copied in the tapir_user in `get_form_kwargs()`. TapirUser is already created because our view inherits from `CreateView`.
 ```python
 tapir_user = form.instance
@@ -24,3 +26,11 @@ LogEntry.objects.filter(share_owner=share_owner).update(
     user=tapir_user, share_owner=None
 )
 ```
+4. An email gets sent to the member:
+```python
+tapir_user.refresh_from_db() 
+email = TapirAccountCreatedEmail(tapir_user=tapir_user)
+email.send_to_tapir_user(actor=self.request.user, recipient=tapir_user)
+```
+
+# What happens during the view, the less visible part

@@ -47,3 +47,5 @@ When we create the `ShareOwner` (and later when we'll create the `TapirUser`), w
 To mitigate this risk:
 * We empty the fields from the old object when copying to a new one. This makes errors more visible when fetching data from an old object, compared to showing potentially outdated data.
 * We call `DraftUser/ShareOwner/TapirUser.get_info()` before accessing any personal information, which gives us the correct object to fetch from.
+
+On the long term, we should move all the personal information fields to a separate model and link our `DraftUser/ShareOwner/TapirUser` to that new model.

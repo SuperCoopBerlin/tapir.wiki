@@ -34,3 +34,14 @@ email.send_to_tapir_user(actor=self.request.user, recipient=tapir_user)
 ```
 
 # What happens during the view, the less visible part
+A few more things happen when `CreateUserFromShareOwnerView` runs that are not directly visible in it's code.
+
+## A `ShiftUserData` objects gets created
+In the shifts's app models.py file, a signal listener is created. There are different signals, this one says "Every time a `TapirUser` is created, call the `create_shift_user_data()`" function. This way, we can be sure that there always is a `ShiftUserData` for each `TapirUser`
+```python
+models.signals.post_save.connect(create_shift_user_data, sender=TapirUser)
+```
+
+While signals are sometimes useful (in our case they allow the shift app to do somethig without creating a dependency inside the coop app), they are easy to overlook as illustrated here: nothing in the `CreateUserFromShareOwnerView` shows that a `ShiftUserData` gets created. So they should only be used when strictly necessary.
+
+Another pitfall with signals is with that they are not always called when you would expect it. Namelly, if we created many `TapirUser`s with `TapirUser.objects.bulk_create(...)`, our post_save signal would not get called. Similarly, if you update several objects with `Model.objects.update(...)`, signals would not get called.

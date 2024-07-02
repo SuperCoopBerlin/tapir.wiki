@@ -5,6 +5,8 @@ This is probably the best solution performance-wise since we skip Docker, but it
 
 Here are the steps I followed to go from a fresh Ubuntu 22.04 install (inside VirtualBox) to having Tapir run without Docker. Other Linux distribution probably need slightly different but similar steps. Newer versions of OSes may make the instructions obsolete.
 
+WIP
+
 # Option 2: Use remote debugging
 You'll need an IDE that supports remote debugging.
 

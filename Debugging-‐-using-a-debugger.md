@@ -1,11 +1,11 @@
 In order to investigate a particularly nasty bug or if you want to follow the execution of a piece of code step by step to understand it better, you may want to use a debugger. Since our development setup runs the Django server inside a Docker container, it is as easy as clicking "debug" in your IDE of choice, but we still have options.
 
-# Modify your development setup to run the Django server without Docker
+# Option 1: Modify your development setup to run the Django server without Docker
 This is probably the best solution performance-wise since we skip Docker, but it needs more setup.
 
 Here are the steps I followed to go from a fresh Ubuntu 22.04 install (inside VirtualBox) to having Tapir run without Docker. Other Linux distribution probably need slightly different but similar steps. Newer versions of OSes may make the instructions obsolete.
 
-# Use remote debugging
+# Option 2: Use remote debugging
 You'll need an IDE that supports remote debugging.
 
 ## VSCode

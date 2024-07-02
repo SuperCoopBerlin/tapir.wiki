@@ -27,7 +27,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
   * What is test coverage and how to check it
 * Debugging:
   * [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)
-  * How to use a debugger
+  * [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
 * Getting started:
   * Resources to get started with Python
   * Resources to get started with Django

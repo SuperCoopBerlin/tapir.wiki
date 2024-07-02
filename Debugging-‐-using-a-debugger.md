@@ -11,6 +11,8 @@ You'll need an IDE that supports remote debugging.
 ## VSCode
 I (Théo) don't use VSCode so I haven't tried it, but [this page](https://code.visualstudio.com/docs/containers/debug-python) should be a good start.
 
+If someone tries it out, please update this page!
+
 ## PyCharm
 You'll need PyCharm professional since the remote docker interpreter feature is not available in the free community edition.
 

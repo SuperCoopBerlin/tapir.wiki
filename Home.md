@@ -26,7 +26,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
   * How to run them and read the results
   * What is test coverage and how to check it
 * Debugging:
-  * How to track a bug on the production server: accessing and reading logs
+  * [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)
   * How to use a debugger
 * Getting started:
   * Resources to get started with Python

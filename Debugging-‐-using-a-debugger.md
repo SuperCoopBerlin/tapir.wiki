@@ -12,10 +12,22 @@ I (Théo) don't use VSCode so I haven't tried it, but [this page](https://code.v
 ## PyCharm
 You'll need PyCharm professional since the remote docker interpreter feature is not available in the free community edition.
 
-The main documentation page is [here](https://www.jetbrains.com/help/pycharm/using-docker-compose-as-a-remote-interpreter.html#docker-compose-remote).
+The main documentation page is [here](https://www.jetbrains.com/help/pycharm/using-docker-compose-as-a-remote-interpreter.html#docker-compose-remote), below is a condensed version.
 
+### Configure the remote interpreter
 In short, you should just need to add a remote interpreter in your PyCharm settings: 
+
 ![image](https://github.com/SuperCoopBerlin/tapir/assets/464065/968db44c-31c3-49a2-996e-97fcb9ae9623)
+
 Select the the `web` service, then in the third step select `Virtualenv environment`. Next to the interpreter dropdown click the three dots and put in the full path to the python interpreter inside your docker container.
 
 You need to use the path to the python interpreter that is inside the environment that was created by Poetry. You can ask Poetry for that path by running `docker compose exec web poetry show -v`, the path will be above the list of packages and will look like `/root/.cache/pypoetry/virtualenvs/tapir-9TtSrW0h-py3.11`. The path that PyCharm needs is the path to the python interpreter itself, so `/root/.cache/pypoetry/virtualenvs/tapir-9TtSrW0h-py3.11/bin/python`.
+
+## Update the debug configuration
+There's one change that we need to apply to PyCharm's default debug configuration. Open the configuration window from the top right of your PyCharm window:
+
+![image](https://github.com/SuperCoopBerlin/tapir/assets/464065/d08402b9-eb1e-44ee-b94d-e93d43257b8a)
+
+and in the Host field put `0.0.0.0`.
+
+That should be it. Start the debugging, add a breakpoint for example to `tapir.accounts.views.TapirUserDetailView.get_permission_required` as a test, then visit any member's page. PyCharm's debugger should get triggered.

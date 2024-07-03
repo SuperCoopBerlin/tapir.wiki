@@ -3,7 +3,7 @@ In order to investigate a particularly nasty bug or if you want to follow the ex
 # Option 1: Modify your development setup to run the Django server without Docker
 This is probably the best solution performance-wise since we skip Docker, but it needs more setup.
 
-Here are the steps I followed to go from a fresh Ubuntu 22.04 install (inside VirtualBox) to having Tapir run without Docker. Other Linux distribution probably need slightly different but similar steps. Newer versions of OSes may make the instructions obsolete.
+Here are the steps I followed to go from a fresh Ubuntu 24.04 install (inside VirtualBox) to having Tapir run without Docker. Other Linux distribution probably need slightly different but similar steps. Newer versions of OSes may make the instructions obsolete.
 
 WIP
 

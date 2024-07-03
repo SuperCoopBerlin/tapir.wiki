@@ -1,4 +1,4 @@
-In order to investigate a particularly nasty bug or if you want to follow the execution of a piece of code step by step to understand it better, you may want to use a debugger. Since our development setup runs the Django server inside a Docker container, it is as easy as clicking "debug" in your IDE of choice, but we still have options.
+In order to investigate a particularly nasty bug or if you want to follow the execution of a piece of code step by step to understand it better, you may want to use a debugger. Since our development setup runs the Django server inside a Docker container, it is not as easy as clicking "debug" in your IDE of choice, but we still have options.
 
 # Option 1: Modify your development setup to run the Django server without Docker
 This is probably the best solution performance-wise since we skip Docker, but it needs more setup.

@@ -5,7 +5,27 @@ This is probably the best solution performance-wise since we skip Docker, but it
 
 Here are the steps I followed to go from a fresh Ubuntu 24.04 install (inside VirtualBox) to having Tapir run without Docker. Other Linux distribution probably need slightly different but similar steps. Newer versions of OSes may make the instructions obsolete.
 
-WIP
+1. Install docker
+2. Clone Tapir
+3. Check that the installed python version is at least 3.11 (otherwise you can use [this PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get a newer version)
+4. Install [Poetry](https://python-poetry.org/docs/#installing-with-the-official-installer)
+5. Start the docker containers: `sudo docker compose up` but stop the web one: `sudo docker compose stop web`
+6. Install the packages that are installed in the [docker image](https://github.com/SuperCoopBerlin/tapir/blob/7e7db40ad1f54db30cb79a90c9098c241708083f/Dockerfile#L6),
+7. Install the following packages on top: `sudo apt install libpq-dev python3-dev`
+8. Run `poetry install`
+9. Update the [settings.py](https://github.com/SuperCoopBerlin/tapir/blob/7e7db40ad1f54db30cb79a90c9098c241708083f/tapir/settings.py#L130-L135) file: the URLs should point to localhost instead of the docker container names. It should look like this
+```python
+DATABASES = {
+    "default": env.db(default="postgresql://tapir:tapir@localhost:5432/tapir"),
+    "ldap": env.db_url(
+        "LDAP_URL", default="ldap://cn=admin,dc=supercoop,dc=de:admin@localhost"
+    ),
+}
+```
+10. Run the server! You probably want to set the DEBUG environment variable.
+```sh
+DEBUG=1 poetry run python manage.py runserver_plus
+```
 
 # Option 2: Use remote debugging
 You'll need an IDE that supports remote debugging.

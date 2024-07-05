@@ -38,7 +38,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
     * Examples:
       * [How to add a page](https://github.com/SuperCoopBerlin/tapir/wiki/How-to-add-a-page): URLs, Views, templates
       * [How are members created?](https://github.com/SuperCoopBerlin/tapir/wiki/Member-creation-process): Models, forms, permissions, validation
-      * How are shift attendances handles? Testing, services
+      * How are shift attendances handled? Testing, services
     * Points that we should make sure are described in the examples:
       * Working with database models and migrations
       * Access permissions

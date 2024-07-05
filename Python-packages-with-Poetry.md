@@ -2,7 +2,7 @@ We use [Poetry](https://python-poetry.org/) to manage our python packages. You c
 
 Once in a while we update the required versions with [poetry-plugin-up](https://github.com/MousaZeidBaker/poetry-plugin-up).
 
-If you need to add or update a package, you can do it in your dev branch. Since it will be reflected in the pyproject.toml file, it will be reviewed with the rest of the PR.
+If you need to add or update a package, you can do it in your dev branch. Since it will be reflected in the pyproject.toml file, it will be reviewed with the rest of the PR. The updated packages are installed automatically during deployment.
 
 After doing changes to the package list, you may need to do the install the packages both in your docker container: `docker compose exec web poetry install` and in your local environment: `poetry install`, depending on how your local setup is.
 

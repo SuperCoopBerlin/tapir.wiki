@@ -16,7 +16,7 @@ Each instance has its own database object (a `Shift`). They are created automati
 Often, we colloquially say "register to a shift", which is wrong: a member registers to a slot within a shift, not to a shift. 
 
 ## Attendance states
-The possible states of an attendance are defined in `tapir.shifts.models.ShiftAttendance.State`:
+The possible states of an attendance are defined in `ShiftAttendance.State`:
 * PENDING is the default state when the attendance is created. It means we don't know yet if the member has showed up to their shift, but they are expected to.
 * DONE means that the attendance sheet was signed, the member as showed up.
 * CANCELLED means that the attendance is, well, cancelled. The member is not expected to show up. This can mean for example that the shift got cancelled (for example if it lands on a holiday), or that a flying member de-registered.
@@ -30,16 +30,16 @@ A few constant lists are defined to make groups of attendance types more clear, 
 # The registration/attendance process
 ## Shift
 ### Registration
-1. The member visits the shift calendar: `tapir.shifts.views.calendars.ShiftCalendarView`
-2. They pick a shift and land on the shift's detail page: `tapir.shifts.views.views.ShiftDetailView`
-3. They pick a slot and click the register button to land on the registration page: `tapir.shifts.views.attendance.RegisterUserToShiftSlotView`.
-4. If they confirm the registration, the first actual action is performed: a `tapir.shifts.models.ShiftAttendance` is created. An attendance is in one of the possible [states](https://github.com/SuperCoopBerlin/tapir/blob/76cf5c79385c40f88d4d7788e5380a3dc07a0f02/tapir/shifts/models.py#L752). On creation, the state is "pending": we don't know yet if the member will attend the shift. 
+1. The member visits the shift calendar: `ShiftCalendarView`
+2. They pick a shift and land on the shift's detail page: `ShiftDetailView`
+3. They pick a slot and click the register button to land on the registration page: `RegisterUserToShiftSlotView`.
+4. If they confirm the registration, the first actual action is performed: a `ShiftAttendance` is created. An attendance is in one of the possible [states](https://github.com/SuperCoopBerlin/tapir/blob/76cf5c79385c40f88d4d7788e5380a3dc07a0f02/tapir/shifts/models.py#L752). On creation, the state is "pending": we don't know yet if the member will attend the shift. 
 
 ### Attendance
-From there, several things can happen. The most common one is that the member actually shows up to their shift, in which case they sign the attendance sheet (printed with `tapir.shifts.views.views.ShiftDayPrintableView`). Then the member office goes through the attendance sheet and updates the state of the attendance through the shift detail page. That page has several buttons that link to the `tapir.shifts.views.attendance.UpdateShiftAttendanceStateView`, which directly updates the state. After that the buttons don't show up anymore, instead there is a link to `UpdateShiftAttendanceStateWithFormView`, which has the same base but goes through a form to select the new state from a dropdown instead. 
+From there, several things can happen. The most common one is that the member actually shows up to their shift, in which case they sign the attendance sheet (printed with `ShiftDayPrintableView`). Then the member office goes through the attendance sheet and updates the state of the attendance through the shift detail page. That page has several buttons that link to the `UpdateShiftAttendanceStateView`, which directly updates the state. After that the buttons don't show up anymore, instead there is a link to `UpdateShiftAttendanceStateWithFormView`, which has the same base but goes through a form to select the new state from a dropdown instead. 
 
 ## ABCD shifts
-Members can't register themselves to ABCD shifts, instead they must ask the member office to do it. The process is similar non-abcd shift: go the the ABCD-shift calendar, pick a shift register the user. The difference is in what happens when the registration is confirmed: in `tapir.shifts.views.attendance.RegisterUserToShiftSlotTemplateView`, a `ShiftAttendanceTemplate` is created, but also one `ShiftAttendance` is created for every future instance of that ABCD shift.
+Members can't register themselves to ABCD shifts, instead they must ask the member office to do it. The process is similar non-abcd shift: go the the ABCD-shift calendar, pick a shift register the user. The difference is in what happens when the registration is confirmed: in `RegisterUserToShiftSlotTemplateView`, a `ShiftAttendanceTemplate` is created, but also one `ShiftAttendance` is created for every future instance of that ABCD shift.
 
 
 # WIP Notes

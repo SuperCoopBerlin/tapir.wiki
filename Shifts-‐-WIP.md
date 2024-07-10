@@ -15,7 +15,7 @@ Often, we colloquially say "register to a shift", which is wrong: a member regis
 
 
 # The registration/attendance process
-## Shift).
+## Shift
 ### Registration
 1. The member visits the shift calendar: `tapir.shifts.views.calendars.ShiftCalendarView`
 2. They pick a shift and land on the shift's detail page: `tapir.shifts.views.views.ShiftDetailView`

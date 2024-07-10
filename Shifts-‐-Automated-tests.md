@@ -4,7 +4,7 @@ Automated tests are a great, we should write more of them. You may have seen sim
 There's probably more reasons than listed below, but here are the few that came to my mind.
 
 ## They are comprehensive
-While we develop a feature, we usually test it manually while developping, for example by clicking through our new view or calling our new function from a Django shell. However, when a feature gets bigger, manually testing everything can get quite long. It becomes very tempting to skip a part because we're sure it works or to forget test it. 
+While we develop a feature, we usually test it manually while developping, for example by clicking through our new view or calling our new function from a Django shell. However, when a feature gets bigger, manually testing everything can get quite long. It becomes very tempting to skip a part because we're sure it works or to forget test it. Tests never get tired and never forget: once written, they will always run, without the possibility of a human mistake.
 
 Similarly, changes that we think affect only one part of the code may affect other, unexpected parts. If those other parts are tested, we are safer.
 

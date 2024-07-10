@@ -36,7 +36,12 @@ A few constant lists are defined to make groups of attendance types more clear, 
 4. If they confirm the registration, the first actual action is performed: a `ShiftAttendance` is created with the pending [state](#Attendance-states)
 
 ### Attendance
-From there, several things can happen. The most common one is that the member actually shows up to their shift, in which case they sign the attendance sheet (printed with `ShiftDayPrintableView`). Then the member office goes through the attendance sheet and updates the state of the attendance through the shift detail page. That page has several buttons that link to the `UpdateShiftAttendanceStateView`, which directly updates the state. After that the buttons don't show up anymore, instead there is a link to `UpdateShiftAttendanceStateWithFormView`, which has the same base but goes through a form to select the new state from a dropdown instead. 
+The next steps can vary depending on if the member shows up, if they get sick, look for a replacement...
+Here the steps for the standard case: the member does who up to the shift.
+1. The member signs the attendance sheet (printed with `ShiftDayPrintableView`).
+2. The member office goes through the attendance sheet, checking who showed up.
+3. The member office goes to the shift detail page. That page has several buttons that link to the `UpdateShiftAttendanceStateView`, which directly updates the state.
+4. The attendance is updated and the user's score is updated accordingly, if relevant. This is done in `ShiftAttendance.update_shift_account_entry`.
 
 ## ABCD shifts
 Members can't register themselves to ABCD shifts, instead they must ask the member office to do it. The process is similar non-abcd shift: go the the ABCD-shift calendar, pick a shift register the user. The difference is in what happens when the registration is confirmed: in `RegisterUserToShiftSlotTemplateView`, a `ShiftAttendanceTemplate` is created, but also one `ShiftAttendance` is created for every future instance of that ABCD shift.

@@ -38,7 +38,18 @@ In `TestTapirUserSelfUpdate.try_update()`, a request is sent with `self.client.p
 The responses given by the test client also contain the context that was sent from the view to the template. This allows us the check that context without looking at the HTML, which would be tricky. You can see an example in `TestShareOwnerList.visit_view()`
 
 # Running tests
-usual commands
+You can run all tests using the following command:
+```sh
+docker compose run --rm web poetry run pytest
+```
+Since we have quite a few tests now, running them all can take several minutes. You can run the tests from a single folder or a single file by specifying the corresponding path, for example this command will run only the tests from the shift app:
+```sh
+docker compose run --rm web poetry run pytest tapir/shifts/tests
+```
+or from a single file:
+```sh
+docker compose run --rm web poetry run pytest tapir/shifts/tests/test_FrozenStatusService.py
+```
 
 # Github workflows
 

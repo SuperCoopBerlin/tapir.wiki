@@ -54,22 +54,3 @@ Each member has a shift score that they must keep at 0 or above. The current sco
 Every (active, non-exempted) member automatically gets one negative point added to their score at the beginning of their shift cycle. This is done in `ShiftCycleService.apply_cycle_start`, called automatically with the `apply_shift_cycle_start` celery task.
 
 Since members start with a score of 0 and get -1 at the beginning of their first cycle, it means that a score of -1 is actually normal, they just haven't done their shift of the cycle yet. Only scores from -2 downward are a sign of a problem.
-
-# WIP Notes
-
-* Go from a member registering to an ABCD shift or flying shift to the member office updating the attendance (user to views links)
-* Explain target structure (small models & views, bigger services) and that it's not applied well everywhere
-* Why tests:
-  * Tests are documentation, each test case makes a feature explicit
-  * Tests make updating foreign code muuuuch safer
-* Writing tests:
-  * Unit vs Integration
-  * Goal: only one test should break
-  * Test function name format: test_tested_case_result
-  * Factories
-  * Mocks
-  * Time-independance
-  * Testing requests vs testing service methods
-  * Tests run automatically on GitHub (we have an OpenSource plan with unlimitted minutes)
-  * Commands to run all tests or only an app or only a file
-  * Call service methods vs do client calls vs use selenium

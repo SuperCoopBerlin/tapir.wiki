@@ -15,3 +15,4 @@ WIP
   * Testing requests vs testing service methods
   * Tests run automatically on GitHub (we have an OpenSource plan with unlimitted minutes)
   * Commands to run all tests or only an app or only a file
+  * Call service methods vs do client calls vs use selenium

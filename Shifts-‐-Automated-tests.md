@@ -30,7 +30,12 @@ When writting unit tests, test a piece of code "in isolation": we want to test t
 Formally, unit tests should not interact with the database, since that would mean that we test the database connection on top of our code. When possible, you can ensure that by having your test class inherit directly from [SimpleTestCase](https://docs.djangoproject.com/en/3.2/topics/testing/tools/#simpletestcase). This also has the advantage of leading to faster tests. It may however require you to write a lot of mocking code to fake the database accesses. This is why, while formally not correct, Tapir unit tests often do access the database and inherit from `TestCase` (through `TapirFactoryTestBase`)
 
 ### Integration tests
-Where unit tests intend to check that a single isolated piece of code works as intended, integration tests try to make sure that the pieces fit together well. 
+Where unit tests intend to check that a single isolated piece of code works as intended, integration tests try to make sure that the pieces fit together well. This usually means testing a view. A simple example is `TestTapirUserSelfUpdate`, which makes sure that a member can update their displayed pronouns but not the pronouns of other members. 
+
+#### The test client
+In `TestTapirUserSelfUpdate.try_update()`, a request is sent with `self.client.post`. This is produces the same effects as if someone had opened their browser, filled in the field as defined in the `data` parameter, and submitted the field. We can then check what the answer from the server looks like, and if the expected changes have been applied correctly.
+
+The responses given by the test client also contain the context that was sent from the view to the template. This allows us the check that context without looking at the HTML, which would be tricky. You can see an example in `TestShareOwnerList.visit_view()`
 
 # Running tests
 usual commands

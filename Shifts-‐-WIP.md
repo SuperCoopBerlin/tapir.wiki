@@ -13,6 +13,17 @@ Some shifts happen only once and are created manually, for example inventory shi
 ## Registration
 Often, we colloquially say "register to a shift", which is wrong: a member registers to a slot within a shift, not to a shift. 
 
+## Attendance states
+The possible states of an attendance are defined in `tapir.shifts.models.ShiftAttendance.State`:
+* PENDING is the default state when the attendance is created. It means we don't know yet if the member has showed up to their shift, but they are expected to.
+* DONE means that the attendance sheet was signed, the member as showed up.
+* CANCELLED means that the attendance is, well, cancelled. The member is not expected to show up. This can mean for example that the shift got cancelled (for example if it lands on a holiday), or that a flying member de-registered.
+* MISSED means that the member didn't show up and was not excused.
+* MISSED_EXCUSED means that the member is excused: they are not expected to show up but still get the attendance point. Typically, it means that they were sick on the day of the shift.
+* LOOKING_FOR_STAND_IN means that the member is looking for someone to replace them. They cannot unregister (for example because this is their ABCD shift) but can't show up, so they are looking for someone to replace them.
+A few constant lists are defined to make groups of attendance types more clear, like `STATES_WHERE_THE_MEMBER_IS_EXPECTED_TO_SHOW_UP`.
+
+
 
 # The registration/attendance process
 ## Shift

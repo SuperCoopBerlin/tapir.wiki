@@ -1,5 +1,7 @@
 # Why tests
-Automated tests are a great, we should write more of them. There's probably more reasons than listed below, but here are the few that came to my mind.
+Automated tests are a great, we should write more of them. You may have seen similar statements when learning to code, and I think it's a true statement. However, if you tried to search "automated tests" or "how to write tests", you probably got very abstract, hard to understand answers. Here I try to give concrete reasons to motive us to write more tests, and some hints on how to do it.
+
+There's probably more reasons than listed below, but here are the few that came to my mind.
 
 ## They are comprehensive
 While we develop a feature, we usually test it manually while developping, for example by clicking through our new view or calling our function from a Django shell. However, when a feature gets bigger, manually testing everything can get quite long. It becomes very tempting to skip a part because we're sure it works or to forget test it. 
@@ -15,7 +17,14 @@ Even if code is written clearly, it can be hard to deduce from the code itself w
 This is also great against regressions: fixing a bug may require us to organize our code in a way that looks more complicated than necessary. If we don't make explicit why the code is written like it is, someone could be tempted to simplify the code, thus re-introducing the bug that we fixed. By writing a test that ensures that the bug is not present, we also ensure that it won't be re-introduced in the future.
 
 # The different kinds of tests
-unit vs integration
+There are many kinds of tests. If you're new to the concept overall, you may try to search for "unit vs integration vs system tests" or so. In my experience, the answers given are very abstract and hard to understand. Here I try to give a short definition with examples. They may not be formally correct, but will hopefully let you understand the overall concept.
+
+## Unit vs Integration
+Within a Django project, unit tests are tests that check one single function for one specific case. An example would be `TestFrozenStatusService.test_shouldFreezeMember_memberAlreadyFrozen_returnsFalse`. An integration test instead will check an entire view, for example `TestMemberSelfUnregisters.test_member_self_unregisters_threshold`
+
+### Unit tests
+
+
 client vs function vs selenium
 
 # Running tests

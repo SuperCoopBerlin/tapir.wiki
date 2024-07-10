@@ -44,7 +44,9 @@ Here the steps for the standard case: the member does who up to the shift.
 4. The attendance is updated and the user's score is updated accordingly, if relevant. This is done in `ShiftAttendance.update_shift_account_entry`.
 
 ## ABCD shifts
-Members can't register themselves to ABCD shifts, instead they must ask the member office to do it. The process is similar non-abcd shift: go the the ABCD-shift calendar, pick a shift register the user. The difference is in what happens when the registration is confirmed: in `RegisterUserToShiftSlotTemplateView`, a `ShiftAttendanceTemplate` is created, but also one `ShiftAttendance` is created for every future instance of that ABCD shift.
+Members can't register themselves to ABCD shifts, instead they must ask the member office to do it. The process is similar non-abcd shift: go the the ABCD-shift calendar, selects the desired shift and slot, then register the member. The difference is in what happens when the registration is confirmed: in `RegisterUserToShiftSlotTemplateView`, a `ShiftAttendanceTemplate` is created, but also one `ShiftAttendance` is created for every future instance of that ABCD shift.
+
+If more shift instances are created, the corresponding shift attendances must be created too. This happens through `ShiftSlot.update_attendance_from_template`.
 
 
 # WIP Notes

@@ -75,6 +75,11 @@ We want our fake field values to be random so that we don't have to define them,
 Factories have a `create()` and a `build()` function. The `create()` one creates the object in the database, while `build()` doesn't. If you know that your test won't access the database, using `build()` will make that explicit and make the test faster. 
 
 # Mocks
+Mocking is an important part of testing. It is especially useful when writing unit tests. For example, in `TestFrozenStatusService.test_freezeMemberAndSendMail()`, we want to make sure that the `freeze_member_and_send_email()` function also calls the `_update_attendance_mode_and_create_log_entry()` function. We are already testing `_update_attendance_mode_and_create_log_entry()` in `test_updateAttendanceModeAndCreateLogEntry`, so we know that it works. We also would like that, if `_update_attendance_mode_and_create_log_entry()` breaks, only the `test_updateAttendanceModeAndCreateLogEntry()` test fails. `test_freezeMemberAndSendMail` should not fail, to make it clear where the error is. 
+
+That's why we mock `_update_attendance_mode_and_create_log_entry` in `test_freezeMemberAndSendMail`. This is gives us a mock function that we can controll how many times and with which parameters it was called. 
+
+Mocking is a fairly deep topic, search for `@patch` and `@patch.object` to get examples.
 
 # Good practices
 only one test should break

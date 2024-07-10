@@ -82,6 +82,10 @@ That's why we mock `_update_attendance_mode_and_create_log_entry` in `test_freez
 Mocking is a fairly deep topic, search for `@patch` and `@patch.object` to get examples.
 
 # Good practices
-only one test should break
-naming test functions
+## Naming convention
+The naming convention for test functions is: `test_[ELEMENT_BEING_TESTED]_[CASE_BEING_TESTED]_[EXPECTED_RESULT]`. For example: `test_shouldFreezeMember_memberIsNotExpectedToDoShifts_returnsFalse`.
+
+Since we use underscores to separate the 3 parts of the function name, and python naming convention for function is snake case, we often can't use the exact function name in the test name. Replace snake case with camel case.
+
+## Time-independance
 time-independance

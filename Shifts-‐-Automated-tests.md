@@ -9,7 +9,7 @@ While we develop a feature, we usually test it manually while developping, for e
 Similarly, changes that we think affect only one part of the code may affect other, unexpected parts. If those other parts are tested, we are safer.
 
 ## They enable us to work with foreign parts of the code
-If we have to update a part of the code that we didn't know, we are often scared to do it. Even if the code we change is well written, it is difficult to be confident that our changes are covering all the same bases as the original version did. Automated tests can give us that confidence and give us the courage to update, refactor, improve...
+If we have to update a part of the code that we didn't know, we are often scared to do it. Even if the code we change is clearly written, it is difficult to be confident that our changes are covering all the same bases as the original version did. Automated tests can give us that confidence and the courage to update, refactor, improve...
 
 ## They are a great documentation
 Even if code is written clearly, it can be hard to deduce from the code itself what the intended changes are. By written test functions, we can give those test function names that make explicit what the code implies. For example, `TestFrozenStatusService.test_shouldFreezeMember_memberIsNotExpectedToDoShifts_returnsFalse` tells us that members that are exempted from shifts should not be frozen. Reading the names of the functions that touch our target code, we can get an understanding of what that code does.

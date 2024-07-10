@@ -51,6 +51,9 @@ or from a single file:
 docker compose run --rm web poetry run pytest tapir/shifts/tests/test_FrozenStatusService.py
 ```
 
+## Shorter test output
+Our test runner pytest is configured to check for code coverage, which is written at the end of a run of tests. While developing it may be annoying to scroll past that everytime, so you can remove the `addopts = --cov=tapir` line from `pytest.ini`.
+
 # Github workflows
 
 # Factories

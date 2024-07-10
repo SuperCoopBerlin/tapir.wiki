@@ -48,6 +48,12 @@ Members can't register themselves to ABCD shifts, instead they must ask the memb
 
 If more shift instances are created, the corresponding shift attendances must be created too. This happens through `ShiftSlot.update_attendance_from_template`.
 
+# The shift score
+Each member has a shift score that they must keep at 0 or above. The current score is the sum of all their `ShiftAccountEntry.value`. Score entries get created and updated in `SHiftAttendance.update_shift_account_entry`
+
+Every (active, non-exempted) member automatically gets one negative point added to their score at the beginning of their shift cycle. This is done in `ShiftCycleService.apply_cycle_start`, called automatically with the `apply_shift_cycle_start` celery task.
+
+Since members start with a score of 0 and get -1 at the beginning of their first cycle, it means that a score of -1 is actually normal, they just haven't done their shift of the cycle yet. Only scores from -2 downward are a sign of a problem.
 
 # WIP Notes
 

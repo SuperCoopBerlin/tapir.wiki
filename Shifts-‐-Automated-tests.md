@@ -23,12 +23,14 @@ There are many kinds of tests. If you're new to the concept overall, you may try
 Within a Django project, unit tests are tests that check one single function for one specific case. An example would be `TestFrozenStatusService.test_shouldFreezeMember_memberAlreadyFrozen_returnsFalse`. An integration test instead will check an entire view, for example `TestMemberSelfUnregisters.test_member_self_unregisters_threshold`
 
 ### Unit tests
+#### Isolation
 When writting unit tests, test a piece of code "in isolation": we want to test that piece of code and nothing else. For example if in `FrozenStatusService.should_freeze_member()` we remove the check for `ShiftExpectationService.is_member_expected_to_do_shifts()` and then run the tests, the only test that should fail is `test_shouldFreezeMember_memberIsNotExpectedToDoShifts_returnsFalse`. All other `test_shouldFreezeMember_*` should pass, thus letting us identify quickly what the problem is. 
 
+#### Database access
 Formally, unit tests should not interact with the database, since that would mean that we test the database connection on top of our code. When possible, you can ensure that by having your test class inherit directly from [SimpleTestCase](https://docs.djangoproject.com/en/3.2/topics/testing/tools/#simpletestcase). This also has the advantage of leading to faster tests. It may however require you to write a lot of mocking code to fake the database accesses. This is why, while formally not correct, Tapir unit tests often do access the database and inherit from `TestCase` (through `TapirFactoryTestBase`)
 
 ### Integration tests
-WIP
+Where unit tests intend to check that a single isolated piece of code works as intended, integration tests try to make sure that the pieces fit together well. 
 
 # Running tests
 usual commands

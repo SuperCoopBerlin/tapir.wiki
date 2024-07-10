@@ -12,6 +12,8 @@ If we have to update a part of the code that we didn't know, we are often scared
 ## They are a great documentation
 Even if code is written clearly, it can be hard to deduce from the code itself what the intended changes are. By written test functions, we can give those test function names that make explicit what the code implies. For example, `TestFrozenStatusService.test_shouldFreezeMember_memberIsNotExpectedToDoShifts_returnsFalse` tells us that members that are exempted from shifts should not be frozen. Reading the names of the functions that touch our target code, we can get an understanding of what that code does.
 
+This is also great against regressions: fixing a bug may require us to organize our code in a way that looks more complicated than necessary. If we don't make explicit why the code is written like it is, someone could be tempted to simplify the code, thus re-introducing the bug that we fixed. By writing a test that ensures that the bug is not present, we also ensure that it won't be re-introduced in the future.
+
 # The different kinds of tests
 unit vs integration
 client vs function vs selenium

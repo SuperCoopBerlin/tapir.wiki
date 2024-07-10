@@ -54,7 +54,10 @@ docker compose run --rm web poetry run pytest tapir/shifts/tests/test_FrozenStat
 ## Shorter test output
 Our test runner pytest is configured to check for code coverage, which is written at the end of a run of tests. While developing it may be annoying to scroll past that everytime, so you can remove the `addopts = --cov=tapir` line from `pytest.ini`.
 
-# Github workflows
+## Github workflows
+GitHub will automatically run all the tests when commits are pushed. This behaviour is among others defined in `.github/workflows/tests.yml`.
+
+This normally costs "workflow minutes", which are limited to 2000 per month on a free plan, but since our organization has the open source plan, we have unlimitted minutes. You may run into that limit if you make a fork to your organization.
 
 # Factories
 

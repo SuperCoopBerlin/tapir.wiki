@@ -3,8 +3,19 @@ Shifts are a nice a good representation of what the state of Tapir is: some part
 * Then we'll see different ways to structure our code and which we try to prioritize in Tapir
 * Finally, we'll look at how this gets tested.
 
+# Vocabulary
+## ABCD vs Non-ABCD shifts
+As explained in our [vocabulary section](https://github.com/SuperCoopBerlin/tapir/blob/master/CONTRIBUTING.md#vocabulary), ABCD shifts are represented by the `ShiftTemplate` model, while Non-ABCD shifts are represented by the `Shift` model. When we say just "shift", we usually mean "non-abcd shift". We'll use that convention for the rest of this page. 
+
+## Shift instance
+Some shifts happen only once and are created manually, for example inventory shifts or specific responsibilities during an event. However, most shifts are an instance of an ABCD shift. For example, [Supermarkt Tue, 09 Jul 2024 08:15 - 11:15 (B)](https://members.supercoop.de/shifts/shift/7395/) is an instance of [Supermarkt Dienstag 08:15 (B)](https://members.supercoop.de/shifts/shifttemplate/222)
+
+## Registration
+Often, we colloquially say "register to a shift", which is wrong: a member registers to a slot within a shift, not to a shift. 
+
+
 # The shift attendance process
-## Non-ABCD shift
+## Shift (Non-ABCD).
 ### Registration
 This is process for when a member registers to a single shift (as opposed to registering to an ABCD shift)
 1. The member visits the shift calendar: `tapir.shifts.views.calendars.ShiftCalendarView`

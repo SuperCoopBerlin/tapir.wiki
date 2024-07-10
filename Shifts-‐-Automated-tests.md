@@ -88,4 +88,4 @@ The naming convention for test functions is: `test_[ELEMENT_BEING_TESTED]_[CASE_
 Since we use underscores to separate the 3 parts of the function name, and python naming convention for function is snake case, we often can't use the exact function name in the test name. Replace snake case with camel case.
 
 ## Time-independance
-time-independance
+Sometimes, we want to test things that depend on what time or what date is now, compared to some values in the database. For example in `TestWelcomeDeskMessages.test_is_paused`, we create a MembershipPause with fixed start and end dates. The behaviour we want to test depends on wether today's date is inside the pause or outside. To make sure our test works regardless of when it is run, we use `mock_timezone_now`.

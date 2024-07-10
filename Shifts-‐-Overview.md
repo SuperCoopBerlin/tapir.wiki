@@ -1,8 +1,3 @@
-Shifts are a nice a good representation of what the state of Tapir is: some parts are old, some parts are new. Some are simple, some are complex. Some are well tested, others... less. 
-* First we'll go through the shift attendance process, from a member registering to a shift to it's shift score being updated, highlighting which parts of the code are responsible for what.
-* Then we'll see different ways to structure our code and which we try to prioritize in Tapir
-* Finally, we'll look at how this gets tested.
-
 # Vocabulary
 ## ABCD vs Non-ABCD shifts
 As explained in our [vocabulary section](https://github.com/SuperCoopBerlin/tapir/blob/master/CONTRIBUTING.md#vocabulary), ABCD shifts are represented by the `ShiftTemplate` model, while Non-ABCD shifts are represented by the `Shift` model. When we say just "shift", we usually mean "non-abcd shift". We'll use that convention for the rest of this page. 

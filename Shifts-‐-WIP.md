@@ -14,14 +14,13 @@ Some shifts happen only once and are created manually, for example inventory shi
 Often, we colloquially say "register to a shift", which is wrong: a member registers to a slot within a shift, not to a shift. 
 
 
-# The shift attendance process
-## Shift (Non-ABCD).
+# The registration/attendance process
+## Shift).
 ### Registration
-This is process for when a member registers to a single shift (as opposed to registering to an ABCD shift)
 1. The member visits the shift calendar: `tapir.shifts.views.calendars.ShiftCalendarView`
 2. They pick a shift and land on the shift's detail page: `tapir.shifts.views.views.ShiftDetailView`
 3. They pick a slot and click the register button to land on the registration page: `tapir.shifts.views.attendance.RegisterUserToShiftSlotView`.
-4. If they confirm the registration, the first actual action is performed: a `tapir.shifts.models.ShiftAttendance` is created. An attendance in in one of the possible [states](https://github.com/SuperCoopBerlin/tapir/blob/76cf5c79385c40f88d4d7788e5380a3dc07a0f02/tapir/shifts/models.py#L752), on creating it is "pending": we don't know yet if the member has attended the shift. 
+4. If they confirm the registration, the first actual action is performed: a `tapir.shifts.models.ShiftAttendance` is created. An attendance is in one of the possible [states](https://github.com/SuperCoopBerlin/tapir/blob/76cf5c79385c40f88d4d7788e5380a3dc07a0f02/tapir/shifts/models.py#L752). On creation, the state is "pending": we don't know yet if the member will attend the shift. 
 
 ### Attendance
 From there, several things can happen. The most common one is that the member actually shows up to their shift, in which case they sign the attendance sheet (`tapir.shifts.views.views.ShiftDayPrintableView`). Then the member office goes through the attendance sheet and updates the state of the attendance through the shift detail page. That page has several buttons that link to the `tapir.shifts.views.attendance.UpdateShiftAttendanceStateView`, which directly updates the state. After that the buttons don't show up anymore, instead there is a link to `UpdateShiftAttendanceStateWithFormView`, which has the same base but goes through a form to select the new state from a dropdown instead. 

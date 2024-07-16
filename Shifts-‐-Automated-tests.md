@@ -37,7 +37,7 @@ In `TestTapirUserSelfUpdate.try_update()`, a request is sent with `self.client.p
 
 The responses given by the test client also contain the context that was sent from the view to the template. This allows us the check that context without looking at the HTML, which would be tricky. You can see an example in `TestShareOwnerList.visit_view()`
 
-### Selenium tests or E2E-tests.
+### Selenium tests or E2E-tests
 There is another kind of test that we use rarely: selenium tests. The generic name would be system tests or E2E-tests (for end-to-end). In these tests, an actual django server is started, a browser is opened, and the browser is manipulated by selenium. Thus the test is as close to actual user behaviour as possible, which is nice. However, those tests are quite long to write and are quite fragile because they depend on the structure of our html pages. You can see for example how a user can login with selenium here `TapirSeleniumTestBase.login`.
 
 # Running tests

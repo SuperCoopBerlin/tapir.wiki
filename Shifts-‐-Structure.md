@@ -5,7 +5,7 @@ Overall, we are going for a classic Model/View/Controller pattern, with the Cont
 # Aim for thin model classes
 Our `shifts/models.py` is over 1000 lines long. It would be nicer to have it smaller so that it's easier to get an overview of which what our models look like.
 
-Model classes are already quite long already with the minimum: field definitions, Meta classes, constants... Adding logic to them makes them too big, so we should put logic in dedicated service classes. Short helper functions are fine, for example `ShiftSlot.get_display_name()` is fine but `ShiftSlot.user_can_attend()` is too long and should be moved to a dedicated service class:
+Model classes are already quite long with the minimum: field definitions, Meta classes, constants... Adding logic to them makes them too big, so we should put logic in dedicated service classes. Short helper functions are fine, for example `ShiftSlot.get_display_name()` is fine but `ShiftSlot.user_can_attend()` is too long and should be moved to a dedicated service class:
 ```python
 def get_display_name(self):
     display_name = self.shift.get_display_name()

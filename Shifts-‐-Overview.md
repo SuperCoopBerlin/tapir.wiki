@@ -5,7 +5,7 @@ As explained in our [vocabulary section](https://github.com/SuperCoopBerlin/tapi
 ## Shift instance
 Some shifts happen only once and are created manually, for example inventory shifts or specific responsibilities during an event. However, most shifts are an instance of an ABCD shift. For example, [Supermarkt Tue, 09 Jul 2024 08:15 - 11:15 (B)](https://members.supercoop.de/shifts/shift/7395/) is an instance of [Supermarkt Dienstag 08:15 (B)](https://members.supercoop.de/shifts/shifttemplate/222).
 
-Each instance has its own database object (a `Shift`). They are created automatically using the `tapir.shifts.utils.generate_shifts_up_to` function, which is called automatically by celery with the `generate_shifts` task, defined in `settings.py`.
+Each instance has its own database object (a `Shift`). They are created automatically using the `tapir.shifts.utils.generate_shifts_up_to` function, which is called automatically every day at midnight by celery with the `generate_shifts` task, defined in `settings.py`.
 
 ## Registration
 Often, we colloquially say "register to a shift", which is wrong: a member registers to a slot within a shift, not to a shift. 

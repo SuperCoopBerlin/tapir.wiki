@@ -45,13 +45,13 @@ You can run all tests using the following command:
 ```sh
 docker compose run --rm web poetry run pytest
 ```
-Since we have quite a few tests now, running them all can take several minutes. You can run the tests from a single folder or a single file by specifying the corresponding path, for example this command will run only the tests from the shift app:
+Since we have quite a few tests now, running them all can take several minutes. You can run the tests from a single folder or a single file by specifying the corresponding path, for example this command will run only the tests from the shift app or from the test_FrozenStatusService.py file:
 ```sh
-docker compose run --rm web poetry run pytest tapir/shifts/tests
+docker compose run --rm web poetry run pytest tapir/shifts/tests[/test_FrozenStatusService.py]
 ```
-or from a single file:
+You can also specify a test name, the test name being the name of the function:
 ```sh
-docker compose run --rm web poetry run pytest tapir/shifts/tests/test_FrozenStatusService.py
+docker compose run --rm web poetry run pytest -k 'test_name'
 ```
 
 ## Shorter test output

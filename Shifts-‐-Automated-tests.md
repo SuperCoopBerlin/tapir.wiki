@@ -33,7 +33,7 @@ Formally, unit tests should not interact with the database, since that would mea
 Where unit tests intend to check that a single isolated piece of code works as intended, integration tests try to make sure that the pieces fit together well. This usually means testing a view. A simple example is `TestTapirUserSelfUpdate`, which makes sure that a member can update their displayed pronouns but not the pronouns of other members. 
 
 #### The test client
-In `TestTapirUserSelfUpdate.try_update()`, a request is sent with `self.client.post`. This is produces the same effects as if someone had opened their browser, filled in the field as defined in the `data` parameter, and submitted the field. We can then check what the answer from the server looks like, and if the expected changes have been applied correctly.
+In `TestTapirUserSelfUpdate.try_update()`, a request is sent with `self.client.post`. This produces the same effects as if someone had opened their browser, filled in the field as defined in the `data` parameter, and submitted the field. We can then check what the answer from the server looks like, and if the expected changes have been applied correctly.
 
 The responses given by the test client also contain the context that was sent from the view to the template. This allows us the check that context without looking at the HTML, which would be tricky. You can see an example in `TestShareOwnerList.visit_view()`
 

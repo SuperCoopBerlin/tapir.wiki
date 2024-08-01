@@ -21,7 +21,7 @@ The requesting member is welcome to create a free GitHub account and to particip
 
 The issue must be added to the [Roadmap](https://github.com/orgs/SuperCoopBerlin/projects/9) in the corresponding column. The requesting member must receive a link to the Roadmap so that they can track progress on the issue.
 
-Wether the issue goes in the priority column should be discussed with the Tapir team and the requesting member, but the final decision is left to the requesting member.
+Whether the issue goes in the priority column should be discussed with the Tapir team and the requesting member, but the final decision is left to the requesting member.
 
 # 3. Planification
 The newly created issue should get assigned to a developer as soon as possible. 

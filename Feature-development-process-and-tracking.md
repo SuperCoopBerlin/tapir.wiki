@@ -3,7 +3,7 @@ This document aims to describe how we go from a request (fix a bug, add a featur
 # 1. Requests
 Requests come from a varierty of sources. The prefered way to make a request is to send a message on Slack in [#tapir](https://supercoopberlin.slack.com/archives/C01SYB5QSTB), but any other way is fine too: tell a member of the Tapir team when you meet them at the shop, send a mail to the member office for them to forward to the IT-team, talk with a member of the Vorstand...
 
-There is always one member of the team that is responsible for checking Slack messages. If you don't get any answer a few days after you wrote your message on Slack, you can check who is currently responsible on our [meeting minutes page](https://wiki.supercoop.de/wiki/IT_bi-weekly_minutes) and send them a reminder with an @ message.
+There is always one member of the team that is responsible for checking Slack messages and keeping track of all requests until the next team meeting. You can check who is currently responsible on our [meeting minutes page](https://wiki.supercoop.de/wiki/IT_bi-weekly_minutes) and send them a reminder with an @ message.
 
 The request will be discussed with the team on the next meeting. Meetings happen on Wednesdays evening on weeks A and C. 
 

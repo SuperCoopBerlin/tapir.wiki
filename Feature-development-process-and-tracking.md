@@ -35,8 +35,12 @@ The requesting member is welcome to ask for status updates if work hasn't starte
 # 4. Development
 Development should happen in a dedicated git branch, either directly on the Tapir main repository or on a personal fork.
 
+If something prevents progress, the developer must signal it on the GitHub issue and ideally bring it up in the next team meeting. A dedicated agenda point is reserved for discussing blockers during those meetings.
+
 # 5. Technical review
-Once development is done, the changes should be reviewed by at least one other member if the team. This is done by creating a [pull request](https://github.com/SuperCoopBerlin/tapir/pulls).
+Once development is done, the changes should be reviewed by at least one other member if the team. This is done by creating a [pull request](https://github.com/SuperCoopBerlin/tapir/pulls). A pull request should include the following checklist:
+* Is the test coverage sufficient?
+* Has the wiki been updated according to the changes?
 
 It is possible to get feedback on changes that are not ready yet by creating draft pull requests.
 
@@ -51,4 +55,6 @@ The developer is responsible for communicating about the pull request so that th
 The requesting member should review the feature before it is deployed to the production server. This is usually done by deploying the feature to the [test server](https://members-test.supercoop.de/).
 
 # 7. Deployment
-If the feature is validated both by the Tapir team and the requesting member, the feature can be deployed to the live server.
+If the feature is validated both by the Tapir team and the requesting member, the feature can be deployed to the live server. Who does the deployment and when it happens should be discussed within the team and with the requesting member.
+
+Deployment of the feature must be announced in [#tapir](https://supercoopberlin.slack.com/archives/C01SYB5QSTB) with the relevant people tagged.

@@ -23,6 +23,8 @@ The issue must be added to the [Roadmap](https://github.com/orgs/SuperCoopBerlin
 
 Whether the issue goes in the priority column should be discussed with the Tapir team and the requesting member, but the final decision is left to the requesting member.
 
+The title of the issue should be understandable by non-developers, so that they can read the roadmap. Issues that are only technical, like refactoring, should be prefixed with `(tech)`
+
 # 3. Planification
 The newly created issue should get assigned to a developer as soon as possible. 
 

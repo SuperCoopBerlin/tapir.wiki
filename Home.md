@@ -56,3 +56,4 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
   * How to get informed when errors happen on production (receive an email with the stacktrace automatically)
   * How to use GitHub, where to look for stuff...
   * [Poetry/Python packages](https://github.com/SuperCoopBerlin/tapir/wiki/Python-packages-with-Poetry)
+  * Faster page load with less database requests, silk profiling

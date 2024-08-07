@@ -7,6 +7,12 @@ There is always one member of the team that is responsible for checking Slack me
 
 The request will be discussed with the team on the next meeting. Meetings happen on Wednesdays evening on weeks A and C. 
 
+**Format of the request:**
+Context:...
+Request:...
+Expected outcome:...
+Priority according to you / impact on your work
+
 # 2. GitHub issue
 As soon as the request has been received, a [GitHub issue](https://github.com/SuperCoopBerlin/tapir/issues) must be created by the Tapir team or the requesting member. All relevant details must be added to the issue.
 

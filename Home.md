@@ -42,7 +42,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
       * Shifts:
         * [Overview](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Overview): vocabulary, which models and views are used, score
         * [Structure](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Structure): what goes in which class
-        * [Automated tests](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Automated-tests): why and how to write them
+        * Automated tests: [overview](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests-%E2%80%90-overview) and [examples](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests:-examples-within-the-shifts-app).
     * Points that we should make sure are described in the examples:
       * Working with database models and migrations
       * Access permissions

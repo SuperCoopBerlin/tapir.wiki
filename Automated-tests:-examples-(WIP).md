@@ -92,3 +92,16 @@ We declare with the `@patch.object` decorator that we want to mock the function.
 The assert is then done as usual.
 
 The last line may not be very intuitive but it is still important: `mock.assert_called_once_with(...)`. Even though we told our mock objects to return False regardless of what parameters we call it with, it still keeps a history of how many times it gets called, and with which parameter. Thus, with `assert_called_once_with(...)`, we can make sure that the function is called as expected. For example, if we replaced the first check with `... == ShiftAttendanceMode.FLYING` and didn't call `assert_called_once_with`, the test would still pass, but we would not have tested the lines that we actually want to test. 
+
+## Mock parameter order
+Let's peek at the following test:
+```python
+    @patch.object(ShiftExpectationService, "is_member_expected_to_do_shifts")
+    @patch.object(FrozenStatusService, "_is_member_below_threshold_since_long_enough")
+    def test_shouldFreezeMember_memberNotBelowThreshold_returnsFalse(
+        self,
+        mock_is_member_below_threshold_since_long_enough: Mock,
+        mock_is_member_expected_to_do_shifts: Mock,
+    ):
+```
+You'll notice that the parameter order is reversed relative to the decorators: `@patch("is_member_expected_to_do_shifts")` comes first, but the corresponding mock object is the second parameter. Naming the parameters in full helps avoid errors.

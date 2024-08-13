@@ -93,6 +93,8 @@ The assert is then done as usual.
 
 The last line may not be very intuitive but it is still important: `mock.assert_called_once_with(...)`. Even though we told our mock objects to return False regardless of what parameters we call it with, it still keeps a history of how many times it gets called, and with which parameter. Thus, with `assert_called_once_with(...)`, we can make sure that the function is called as expected. For example, if we replaced the first check with `... == ShiftAttendanceMode.FLYING` and didn't call `assert_called_once_with`, the test would still pass, but we would not have tested the lines that we actually want to test. 
 
+There are many variants of `assert_called_...` that let you check the number of calls, the parameters of each call, the order...
+
 ## Mock parameter order
 Let's peek at the following test:
 ```python

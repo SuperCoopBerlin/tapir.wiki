@@ -107,3 +107,43 @@ Let's peek at the following test:
     ):
 ```
 You'll notice that the parameter order is reversed relative to the decorators: `@patch("is_member_expected_to_do_shifts")` comes first, but the corresponding mock object is the second parameter. Naming the parameters in full helps avoid errors.
+
+# Testing views
+Testing views is similar to testing services, it just has have few specificities. Let's look at `tapir.shifts.tests.test_slot_template_create.TestSlotTemplateCreate.test_creating_a_slot_template_also_creates_the_slot_in_future_shifts`. 
+
+## Logging in
+```python
+def test_creating_a_slot_template_also_creates_the_slot_in_future_shifts(self):
+        self.login_as_member_office_user()
+```
+When testing views, we reproduce as much as possible the behaviour we would have when visiting the view from a browser. In most cases, we need to login to visit a view. `TapirFactoryTestBase` gives us a few shortcuts to login as a member with specific access rights, in this example `self.login_as_member_office_user()`.
+
+## The test client
+A test client is created for each test in `tapir.utils.tests_utils.TapirFactoryTestBase.setUp`. This client is like the browser we'll be testing with: it can visit URLs and present us with the result. 
+
+We can do POST or GET requests. In our example it's a POST:
+```python
+response = self.client.post(
+            reverse(self.SLOT_TEMPLATE_CREATE_VIEW, args=[shift_template.id]),
+            {
+                "name": self.SLOT_TEMPLATE_NAME,
+                "required_capabilities": required_capabilities,
+                "warnings": warnings,
+                "check_update_future_shifts": True,
+            },
+            follow=True,
+        )
+```
+Let's go through it step by step.
+
+`reverse` gives us the URL corresponding to a view name, as defined in `urls.py` files. 
+
+The second parameter to `self.client.post` is the post data. That's the data that the user would have filled in the corresponding form. 
+For GET requests, there is no post data.
+
+## Checking the response
+After visiting a view, we almost always check for the status code first. In our example, we expect the call to succeed, so we expect 200:  `self.assertEqual(response.status_code, 200)`.
+
+If the call should have modified database objects, you can fetch them or, if you already had a reference to them like in our example, use `refresh_from_db()`. Then do some `self.assertEqual` as usual. 
+
+If you need to check the content of HTML return by the visit, you can use `response.content.decode()` to get the page content as a string. Sometimes though, check for HTML can be tedious. It is also very brittle: a change in the page layout could lead the test to fail, even though the logic is still fine. It can be more convenient to check the context data, as returned by the views `get_context_data()`, with `response.context["..."]`.

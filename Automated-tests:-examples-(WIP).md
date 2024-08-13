@@ -43,6 +43,8 @@ This test follows the usual pattern of "given, when, then":
 * When we call the `should_freeze_member` function, this is the action that we perform
 * Then the result should be False, this is the expected result
 
-The "given" part is usually done by mocking functions and calling factories: we create the objects that let us define the starting situation
-The "when" part is usually a function call or a client request (there is no client request in this test file, we'll look at a separate one after)
+The "given" part is usually done by mocking functions and calling factories: we create the objects that let us define the starting situation.
+
+The "when" part is usually a function call or a client request (there is no client request in this test file, we'll look at a separate one after).
+
 The "then" part is usually a sequence of `self.assert...`. Since we inherit from `TestCase` we have access to a many variants of `self.assert`. Using the appropriate one produces more readable messages when the test fails. 

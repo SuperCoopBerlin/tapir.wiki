@@ -48,3 +48,47 @@ The "given" part is usually done by mocking functions and calling factories: we 
 The "when" part is usually a function call or a client request (there is no client request in this test file, we'll look at a separate one after).
 
 The "then" part is usually a sequence of `self.assert...`. Since we inherit from `TestCase` we have access to a many variants of `self.assert`. Using the appropriate one produces more readable messages when the test fails. 
+
+# A slightly more complex test
+```python
+    @patch.object(ShiftExpectationService, "is_member_expected_to_do_shifts")
+    def test_shouldFreezeMember_memberIsNotExpectedToDoShifts_returnsFalse(
+        self, mock_is_member_expected_to_do_shifts: Mock
+    ):
+        shift_user_data = ShiftUserData()
+        shift_user_data.attendance_mode = ShiftAttendanceMode.REGULAR
+        mock_is_member_expected_to_do_shifts.return_value = False
+        self.assertFalse(FrozenStatusService.should_freeze_member(shift_user_data))
+        mock_is_member_expected_to_do_shifts.assert_called_once_with(
+            shift_user_data, self.NOW.date()
+        )
+```
+This time we have a test we actual mocking. That's because we now rely on another service that is outside `FrozenStatusService`:
+```python
+class FrozenStatusService:
+    @classmethod
+    def should_freeze_member(cls, shift_user_data: ShiftUserData) -> bool:
+        if shift_user_data.attendance_mode == ShiftAttendanceMode.FROZEN:
+            return False
+
+        if not ShiftExpectationService.is_member_expected_to_do_shifts(
+            shift_user_data, timezone.now().date()
+        ):
+            return False
+        # More checks
+        return True
+```
+In our first test, we had `should_freeze_member` return on the first check, so the setup was minimal. Now we want to go up to the second check, so we setup our `ShiftUserData` object to pass the first check with `shift_user_data.attendance_mode = ShiftAttendanceMode.REGULAR`.
+
+## Why use mocks?
+Then is the more interesting part. Members who are not expected to do shifts (for example because they are exempted) should not be frozen. This is determined by `ShiftExpectationService.is_member_expected_to_do_shifts`. Instead of mocking this function, we could define our `shift_user_data` so that `is_member_expected_to_do_shifts` returns True, but that would have two disadvantages:
+* If the requirements inside `is_member_expected_to_do_shifts`, our test could fail even the part that we are currently testing didn't change. We want as few tests as possible to fail, so that it is easier to pinpoint which part of the code is failing. 
+* In the "given" part of our test, we would need to define more parameters of our `shift_user_data`. This would make it less clears which parts are actually relevant to the test.
+Instead, we mock `is_member_expected_to_do_shifts`: we replace it with a mock object. We define inside the test how we want that mock object to behave.
+
+## How to mock
+We declare with the `@patch.object` decorator that we want to mock the function. This adds a parameter to our test function (in this case called `mock_is_member_expected_to_do_shifts` but only the position is important). Then, with `mock_is_member_expected_to_do_shifts.return_value = False`, we say that `is_member_expected_to_do_shifts` will always return False, thus making this test independant of the internal working of `is_member_expected_to_do_shifts`. 
+
+The assert is then done as usual.
+
+The last line may not be very intuitive but it is still important: `mock.assert_called_once_with(...)`. Even though we told our mock objects to return False regardless of what parameters we call it with, it still keeps a history of how many times it gets called, and with which parameter. Thus, with `assert_called_once_with(...)`, we can make sure that the function is called as expected. For example, if we replaced the first check with `... == ShiftAttendanceMode.FLYING` and didn't call `assert_called_once_with`, the test would still pass, but we would not have tested the lines that we actually want to test. 

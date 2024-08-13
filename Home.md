@@ -19,7 +19,8 @@ An overview of previous documentation efforts is available on [this page](https:
 
 Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT_bi-weekly_minutes#05.06.24)), I suggest to start with the following content: 
 * Release process: how do we go from a feature request or a bug report to a new version being deployed to the production server?
-  * Eugénie and Alex P. made a frist proposal: https://etherpad.wikimedia.org/p/supercoop-tapir-release
+  * Original draft proposal: https://etherpad.wikimedia.org/p/supercoop-tapir-release
+  * Formalized page: https://github.com/SuperCoopBerlin/tapir/wiki/Feature-development-process-and-tracking
 * Automated tests:
   * When and how to write tests
   * What kinds of tests do we use

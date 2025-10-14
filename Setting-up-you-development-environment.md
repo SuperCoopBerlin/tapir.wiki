@@ -37,6 +37,13 @@ Poetry is the tool we use to automatically install all the required python packa
 ## Install the virtual environment
 From inside the project's directory, run `poetry install`. 
 
+The installation may fail because some tools required to build the python packages are missing from your system. Starting from a fresh Ubuntu 24.04 install, the following showed up errors showed up. You may get others depending on your distribution and version.
+- `error: command 'clang' failed: No such file or directory`: fixed with `sudo apt install clang`
+- `Modules/common.h:15:10: fatal error: 'lber.h' file not found`: fixed with `sudo apt install libldap2-dev`
+- `Modules/LDAPObject.c:16:10: fatal error: 'sasl/sasl.h' file not found`: fixed with `sudo apt install libsasl2-dev`
+- `Error: pg_config executable not found`: fixed with `sudo apt install postgresql`
+- `./psycopg/psycopg.h:36:10: fatal error: 'libpq-fe.h' file not found`: fixed with `sudo apt install libpq-dev`
+
 ### Use the poetry environment in VSCode
 - Open the project in VSCode
 - Install the python extension if you haven't already: https://marketplace.visualstudio.com/items?itemName=ms-python.python

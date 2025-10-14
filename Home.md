@@ -30,8 +30,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
   * [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)
   * [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
 * Getting started:
-  * Resources to get started with Python
-  * Resources to get started with Django
+  * [Resources to get started with Python and Django](https://github.com/SuperCoopBerlin/tapir/wiki/Where-to-learn-Python-and-Django)
   * [How to setup your development environment](https://github.com/SuperCoopBerlin/tapir/wiki/Setting-up-you-development-environment):
     * How to get Tapir running on your local machine
     * Setup your IDE

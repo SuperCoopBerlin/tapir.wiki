@@ -1,6 +1,6 @@
 This guide intends to help you get Tapir running locally on your machine and to configure your IDE. It assumes basic knowledge of common software development tools. If you have trouble understanding some of the steps, contact us by creating an [issue](https://github.com/SuperCoopBerlin/tapir/issues).
 
-We heavily recommend developing on a Linux or MacOS system. Local development on Windows is complicated as many of the python packages we use don't support windows directly, but you can use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) and setup VSCode to [run in WSL](https://code.visualstudio.com/docs/remote/wsl)
+We heavily recommend developing on a Linux or MacOS system. Local development on Windows is complicated as many of the python packages we use don't support Windows directly, but you can use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) and setup VSCode to [run in WSL](https://code.visualstudio.com/docs/remote/wsl)
 
 # Running Tapir locally
 

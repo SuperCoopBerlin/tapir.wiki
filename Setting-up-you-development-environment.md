@@ -14,6 +14,10 @@ docker compose exec web poetry run python manage.py generate_test_data --reset_a
 ```
 5. Tapir should now be accessible under http://localhost:8000. You can login with username `roberto.cortes` and password `roberto.cortes` (same as the username). 
 
+The `web` container runs the Django dev server. Changes you apply to any relevant .py file should be visible with a page refresh.
+
+The `vite` containers runs [Vite](https://vite.dev/). Changes made to any React file should be visible without page refresh.
+
 # Setting up your development environment for Python & Django
 
 These instructions focus on Visual Studio Code since it is the most common free IDE. If you choose to use another one, the steps will be similar but the details will of course be specific to your IDE. Feel free to add a section for your favorite IDE with configuration tips.

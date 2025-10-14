@@ -27,6 +27,8 @@ If you have access to a PyCharm license, it has good support for Django.
 ## Install Python
 At the time of writing we use Python 3.13. You can check the current version from the [pyproject.toml](https://github.com/SuperCoopBerlin/tapir/blob/master/pyproject.toml) file, search for `requires-python`.
 
+Python 3.13 may not be available in your distribution directly. For Ubuntu, you can use the [Deadsnake PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)
+
 ## Install Poetry
 Follow the [official documentation](https://python-poetry.org/docs/#installing-with-the-official-installer). We recommend the "official installer" option.
 

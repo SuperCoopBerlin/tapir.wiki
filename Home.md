@@ -32,7 +32,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
 * Getting started:
   * Resources to get started with Python
   * Resources to get started with Django
-  * How to setup your development environment:
+  * [How to setup your development environment](https://github.com/SuperCoopBerlin/tapir/wiki/Setting-up-you-development-environment):
     * How to get Tapir running on your local machine
     * Setup your IDE
   * Learn by example: walking through the most common used features to understand how they are setup

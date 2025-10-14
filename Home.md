@@ -2,9 +2,9 @@ Welcome to the Tapir wiki!
 
 # Goals
 
-The goals are to :
+This wiki aims to:
+* facilitate the onboarding of new members 
 * enable current developers to do more 
-* facilate the welcoming of new members 
 * ensure the maintainability of Tapir through time and changes within the team
 
 In order to work toward those goals, we intend to document how to develop, test, and deploy Tapir.

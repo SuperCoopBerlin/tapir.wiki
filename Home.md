@@ -1,7 +1,5 @@
 Welcome to the Tapir wiki!
 
-Here I ([Théo](https://github.com/Theophile-Madet)) will try to define what our needs are in terms of documentation and propose an outline of the documentation's structure to serve as a discussion base. Once the team agrees on a place, format and process, the intention is for the documentation effort to be distributed among the team.
-
 # Goals
 
 The goals are to :

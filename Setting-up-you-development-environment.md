@@ -18,6 +18,8 @@ docker compose exec web poetry run python manage.py generate_test_data --reset_a
 
 These instructions focus on Visual Studio Code since it is the most common free IDE. If you choose to use another one, the steps will be similar but the details will of course be specific to your IDE. Feel free to add a section for your favorite IDE with configuration tips.
 
+If you have access to a PyCharm license, it has good support for Django.
+
 ## Install Python
 At the time of writing we use Python 3.13. You can check the current version from the [pyproject.toml](https://github.com/SuperCoopBerlin/tapir/blob/master/pyproject.toml) file, search for `requires-python`.
 

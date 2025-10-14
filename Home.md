@@ -26,27 +26,23 @@ Learn by example: walking through the most common used features to understand ho
 * Shifts:
   * [Overview](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Overview): vocabulary, which models and views are used, score
   * [Structure](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Structure): what goes in which class
-* Automated tests: [overview](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests-%E2%80%90-overview) and [examples](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests:-examples-within-the-shifts-app).
-  * Points that we should make sure are described in the examples:
-    * Working with database models and migrations
-    * Access permissions
-    * Writing and testing services
 
-# Outline proposal
+# Going further
 
-Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT_bi-weekly_minutes#05.06.24)), I suggest to start with the following content: 
-* Release process: how do we go from a feature request or a bug report to a new version being deployed to the production server?
-  * Original draft proposal: https://etherpad.wikimedia.org/p/supercoop-tapir-release
-  * Formalized page: https://github.com/SuperCoopBerlin/tapir/wiki/Feature-development-process-and-tracking
-* Automated tests:
-  * When and how to write tests
-  * What kinds of tests do we use
-  * How to run them and read the results
-  * What is test coverage and how to check it
-* Debugging:
-  * [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)
-  * [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
+## Release process
+How do we go from a feature request or a bug report to a new version being deployed to the production server?
+* Original draft proposal: https://etherpad.wikimedia.org/p/supercoop-tapir-release
+* Formalized page: https://github.com/SuperCoopBerlin/tapir/wiki/Feature-development-process-and-tracking
 
+## Automated tests
+* [overview](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests-%E2%80%90-overview)
+* [examples](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests:-examples-within-the-shifts-app).
+
+## Debugging
+* [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)
+* [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
+
+## Others (WIP)
 * Misc points to address:
   * LDAP
   * Scheduled tasks with Celery

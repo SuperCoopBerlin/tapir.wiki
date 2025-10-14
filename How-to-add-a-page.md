@@ -4,7 +4,7 @@
 * Dynamic content with context data
 
 # External documentation
- - The official tutorial on Django view : https://docs.djangoproject.com/en/latest/intro/tutorial03/
+ - The official tutorial on Django view : https://docs.djangoproject.com/en/5.2/intro/tutorial03/
 
 # Our simplest example : the About page
 Before you can render even a very simple page, there are several steps you need to go through.

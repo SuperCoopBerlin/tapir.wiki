@@ -14,7 +14,7 @@ docker compose exec web poetry run python manage.py generate_test_data --reset_a
 ```
 5. Tapir should now be accessible under http://localhost:8000. You can login with username `roberto.cortes` and password `roberto.cortes` (same as the username). 
 
-# Settings up your development environment
+# Settings up your development environment for Python & Django
 
 These instructions focus on Visual Studio Code since it is the most common free IDE. If you choose to use another one, the steps will be similar but the details will of course be specific to your IDE. Feel free to add a section for your favorite IDE with configuration tips.
 
@@ -40,4 +40,7 @@ From inside the project's directory, run `poetry install`.
 - VSCode may suggestion enabling type checking with Pylance. This doesn't work well with Django models, we recommend not enabling.
 
 ## Enable automated formatting.
-We format the code using Black and recommend setting up your IDE to auto-format on save. For VSCode you can find the instructions [here](https://code.visualstudio.com/docs/python/formatting).
+We format the code using [Black](https://github.com/psf/black) and recommend setting up your IDE to auto-format on save. For VSCode you can find the instructions [here](https://code.visualstudio.com/docs/python/formatting).
+
+## Enable pre-commit checks
+We use [pre-commit](https://pre-commit.com/) to make sure our code is always formatted when we commit it. Run `poetry run pre-commit install` to set it up. If you try to commit unformatted code, it will give a warning automatically.

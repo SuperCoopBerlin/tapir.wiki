@@ -14,7 +14,7 @@ docker compose exec web poetry run python manage.py generate_test_data --reset_a
 ```
 5. Tapir should now be accessible under http://localhost:8000. You can login with username `roberto.cortes` and password `roberto.cortes` (same as the username). 
 
-# Settings up your development environment for Python & Django
+# Setting up your development environment for Python & Django
 
 These instructions focus on Visual Studio Code since it is the most common free IDE. If you choose to use another one, the steps will be similar but the details will of course be specific to your IDE. Feel free to add a section for your favorite IDE with configuration tips.
 
@@ -35,7 +35,7 @@ From inside the project's directory, run `poetry install`.
 - Open the project in VSCode
 - Install the python extension if you haven't already: https://marketplace.visualstudio.com/items?itemName=ms-python.python
 - Run `poetry env info` and copy the "Executable" path
-- Open the command runner (F1), search for "Python: Set Project environment" and input the path you copied just before
+- Open the command palette (F1), search for "Python: Set Project environment" and input the path you copied just before
 - You should be able to navigate the python code, have code completion...
 - VSCode may suggestion enabling type checking with Pylance. This doesn't work well with Django models, we recommend not enabling.
 
@@ -44,3 +44,25 @@ We format the code using [Black](https://github.com/psf/black) and recommend set
 
 ## Enable pre-commit checks
 We use [pre-commit](https://pre-commit.com/) to make sure our code is always formatted when we commit it. Run `poetry run pre-commit install` to set it up. If you try to commit unformatted code, it will give a warning automatically.
+
+# Setting up your development environment for Typescript and React
+
+## Install the npm packages locally
+If you already ran `docker compose up`, the `vite` container should have installed the npm packages already. If it didn't (that is, if the `node_modules` folder is missing), you can run `docker compose exec vite npm install`.
+
+## Format your Typescript files with Prettier
+Use the [Prettier Extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) to autoformat your Typescript files. You `settings.json` could look like this: 
+```json
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+    }
+```

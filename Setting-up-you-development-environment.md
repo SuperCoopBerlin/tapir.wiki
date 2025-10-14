@@ -1,0 +1,41 @@
+This guide intends to help you get Tapir running locally on your machine and to configure your IDE. It assumes basic knowledge of common software development tools. If you have trouble understanding some of the steps, contact us by creating an [issue](https://github.com/SuperCoopBerlin/tapir/issues).
+
+We heavily recommend developing on a Linux or MacOS system. Local development on Windows is complicated as many of the python packages we use don't support windows directly, but you can use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) and setup VSCode to [run in WSL](https://code.visualstudio.com/docs/remote/wsl)
+
+# Running Tapir locally
+
+1. Install [Docker Desktop](https://www.docker.com/).
+2. Clone the git repository
+3. Inside the project folder, run `docker compose up -d`. The first time may take a while, following runs will be much shorter
+4. Run the following commands:
+```sh
+docker compose exec web poetry run python manage.py migrate
+docker compose exec web poetry run python manage.py generate_test_data --reset_all
+```
+5. Tapir should now be accessible under http://localhost:8000. You can login with username `roberto.cortes` and password `roberto.cortes` (same as the username). 
+
+# Settings up your development environment
+
+These instructions focus on Visual Studio Code since it is the most common free IDE. If you choose to use another one, the steps will be similar but the details will of course be specific to your IDE. Feel free to add a section for your favorite IDE with configuration tips.
+
+## Install Python
+At the time of writing we use Python 3.13. You can check the current version from the [pyproject.toml](https://github.com/SuperCoopBerlin/tapir/blob/master/pyproject.toml) file, search for `requires-python`.
+
+## Install Poetry
+Follow the [official documentation](https://python-poetry.org/docs/#installing-with-the-official-installer). We recommend the "official installer" option.
+
+Poetry is the tool we use to automatically install all the required python packages and make sure that we all use the same version of those packages.
+
+## Install the virtual environment
+From inside the project's directory, run `poetry install`. 
+
+### Use the poetry environment in VSCode
+- Open the project in VSCode
+- Install the python extension if you haven't already: https://marketplace.visualstudio.com/items?itemName=ms-python.python
+- Run `poetry env info` and copy the "Executable" path
+- Open the command runner (F1), search for "Python: Set Project environment" and input the path you copied just before
+- You should be able to navigate the python code, have code completion...
+- VSCode may suggestion enabling type checking with Pylance. This doesn't work well with Django models, we recommend not enabling.
+
+## Enable automated formatting.
+We format the code using Black and recommend setting up your IDE to auto-format on save. For VSCode you can find the instructions [here](https://code.visualstudio.com/docs/python/formatting).

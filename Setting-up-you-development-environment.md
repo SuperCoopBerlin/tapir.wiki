@@ -24,6 +24,8 @@ These instructions focus on Visual Studio Code since it is the most common free 
 
 If you have access to a PyCharm license, it has good support for Django.
 
+The actual Django dev server runs inside the docker container `web`, so you don't need to install the python environment on your host machine to run it. However, in order to get good support from your IDE, you'll want to have the python environment installed.
+
 ## Install Python
 At the time of writing we use Python 3.13. You can check the current version from the [pyproject.toml](https://github.com/SuperCoopBerlin/tapir/blob/master/pyproject.toml) file, search for `requires-python`.
 

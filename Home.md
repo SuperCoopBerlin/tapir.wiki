@@ -11,6 +11,27 @@ In order to work toward those goals, we intend to document how to develop, test,
 
 An overview of previous documentation efforts is available on [this page](https://github.com/SuperCoopBerlin/tapir/wiki/Already-existing-documentation).
 
+# Getting started...
+
+## ... with Python and Django
+[Resources to get started with Python and Django](https://github.com/SuperCoopBerlin/tapir/wiki/Where-to-learn-Python-and-Django)
+
+## ... on your machine
+[How to setup your development environment](https://github.com/SuperCoopBerlin/tapir/wiki/Setting-up-you-development-environment): run Tapir on your local machine and configure your IDE
+
+## ... with Tapir
+Learn by example: walking through the most common used features to understand how they are setup
+* [How to add a page](https://github.com/SuperCoopBerlin/tapir/wiki/How-to-add-a-page): URLs, Views, templates
+* [How are members created](https://github.com/SuperCoopBerlin/tapir/wiki/Member-creation-process): Models, forms, permissions, validation
+* Shifts:
+  * [Overview](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Overview): vocabulary, which models and views are used, score
+  * [Structure](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Structure): what goes in which class
+* Automated tests: [overview](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests-%E2%80%90-overview) and [examples](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests:-examples-within-the-shifts-app).
+  * Points that we should make sure are described in the examples:
+    * Working with database models and migrations
+    * Access permissions
+    * Writing and testing services
+
 # Outline proposal
 
 Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT_bi-weekly_minutes#05.06.24)), I suggest to start with the following content: 
@@ -25,23 +46,7 @@ Following our meeting on the 05.06.24 ([notes](https://wiki.supercoop.de/wiki/IT
 * Debugging:
   * [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)
   * [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
-* Getting started:
-  * [Resources to get started with Python and Django](https://github.com/SuperCoopBerlin/tapir/wiki/Where-to-learn-Python-and-Django)
-  * [How to setup your development environment](https://github.com/SuperCoopBerlin/tapir/wiki/Setting-up-you-development-environment):
-    * How to get Tapir running on your local machine
-    * Setup your IDE
-  * Learn by example: walking through the most common used features to understand how they are setup
-    * Examples:
-      * [How to add a page](https://github.com/SuperCoopBerlin/tapir/wiki/How-to-add-a-page): URLs, Views, templates
-      * [How are members created](https://github.com/SuperCoopBerlin/tapir/wiki/Member-creation-process): Models, forms, permissions, validation
-      * Shifts:
-        * [Overview](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Overview): vocabulary, which models and views are used, score
-        * [Structure](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Structure): what goes in which class
-        * Automated tests: [overview](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests-%E2%80%90-overview) and [examples](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests:-examples-within-the-shifts-app).
-    * Points that we should make sure are described in the examples:
-      * Working with database models and migrations
-      * Access permissions
-      * Writing and testing services
+
 * Misc points to address:
   * LDAP
   * Scheduled tasks with Celery

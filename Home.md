@@ -44,7 +44,10 @@ How do we go from a feature request or a bug report to a new version being deplo
 * [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)
 * [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
 
-## Others (WIP)
+## Misc
+* [Poetry/Python packages](https://github.com/SuperCoopBerlin/tapir/wiki/Python-packages-with-Poetry)
+
+## Missing
 * Misc points to address:
   * LDAP
   * Scheduled tasks with Celery
@@ -54,5 +57,4 @@ How do we go from a feature request or a bug report to a new version being deplo
   * Deployment (meeting on the 25.06.24: https://supercoopberlin.slack.com/archives/CHNUD32JJ/p1717685190055969)
   * How to get informed when errors happen on production (receive an email with the stacktrace automatically)
   * How to use GitHub, where to look for stuff...
-  * [Poetry/Python packages](https://github.com/SuperCoopBerlin/tapir/wiki/Python-packages-with-Poetry)
   * Faster page load with less database requests, silk profiling

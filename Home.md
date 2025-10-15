@@ -35,8 +35,8 @@ How do we go from a feature request or a bug report to a new version being deplo
 * Formalized page: https://github.com/SuperCoopBerlin/tapir/wiki/Feature-development-process-and-tracking
 
 ## Automated tests
-* [overview](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests-%E2%80%90-overview)
-* [examples](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests:-examples-within-the-shifts-app)
+* [Overview](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests-%E2%80%90-overview)
+* [Examples](https://github.com/SuperCoopBerlin/tapir/wiki/Automated-tests:-examples-within-the-shifts-app)
 
 ## Debugging
 * [Investigate errors on the production server](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-Investigate-errors-on-the-production-server)

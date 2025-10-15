@@ -27,6 +27,8 @@ Learn by example: walking through the most common used features to understand ho
   * [Overview](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Overview): vocabulary, which models and views are used, score
   * [Structure](https://github.com/SuperCoopBerlin/tapir/wiki/Shifts-%E2%80%90-Structure): what goes in which class
 
+Tapir has evolved a lot since it's beginnings in 2021. Some parts of it are of lesser quality. Don't hesitate to question everything you see and suggest improvements. 
+
 # Going further
 
 ## Release process

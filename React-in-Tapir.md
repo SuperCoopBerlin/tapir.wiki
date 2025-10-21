@@ -14,3 +14,6 @@ We don't have many React pages yet. If you think other frontend frameworks would
 Check that everything is setup correctly by editing your react components: the changes should be visible in the browser right after your save your files. 
 
 If you want to create a new page instead of updating an existing Django template, create a Django TemplateView with a simple template and put your entry point in that template. See `tapir.welcomedesk.views.WelcomeDeskSearchView` and `tapir/welcomedesk/templates/welcomedesk/welcome_desk_search.html` for simple examples.
+
+## React in production
+If you followed the steps from the previous page, you don't need to build your files manually before committing. Our deployment action takes care of building the frontend files, see `.github/workflows/docker-build.yml` "Build front-end"

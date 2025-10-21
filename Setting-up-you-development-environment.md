@@ -16,7 +16,7 @@ docker compose exec web poetry run python manage.py generate_test_data --reset_a
 
 The `web` container runs the Django dev server. Changes you apply to any relevant .py file should be visible with a page refresh.
 
-The `vite` containers runs [Vite](https://vite.dev/). Changes made to any React file should be visible without page refresh.
+The `vite` containers runs [Vite](https://vite.dev/). Changes made to any React file should be visible without page refresh. If your `vite` container is not running after you did `docker compose up -d`, run `docker compose run --rm vite npm install` then try `up` again.
 
 # Setting up your development environment for Python & Django
 

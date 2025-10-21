@@ -45,7 +45,7 @@ How do we go from a feature request or a bug report to a new version being deplo
 * [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
 
 ## Frontend
-Most of our frontend is done with standard Django templates. You can find the files in the respective `templates` folders of each app, for example the member's list is at `tapir/coop/templates/coop/shareowner_list.html`.
+Most of our frontend is done with standard Django templates. You can find the files in the respective `templates` folders of each app, for example the member's list is at `tapir/coop/templates/coop/shareowner_list.html`. See [this dedicated page](https://github.com/SuperCoopBerlin/tapir/wiki/Django-templates-and-Tapir) about to learn more about how we use Django templates in Tapir.
 
 We are progressively adding React for more complex or more interactive pages. React files are under `src`, for example the welcome desk is under `src/welcome_desk/WelcomeDeskCard.tsx`
 

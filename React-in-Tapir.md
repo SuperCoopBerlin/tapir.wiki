@@ -1,0 +1,16 @@
+We are progressively including more React components to our Django templates.
+
+Since we only started including React quite far into Tapir's development, we don't have a SPA (single page app) but instead include React only on specific pages.
+
+We don't have many React pages yet. If you think other frontend frameworks would bring significant benefits, it may still be time to switch. Feel free to present your arguments :)
+
+## How to add React to an Django template
+- Create `tsx` file as your entry point. React files are under `src`, with one subfolder for each page. For example, the welcome desk entry point is under `src/welcome_desk/welcome_desk_entry.tsx`. Components that are specific to this page should be under the same subfolder. Generic components should be under `src/components`.
+- Add your entry point to the vite config in `vite.config.ts` (the file is at the root of the repository). In the `defineConfig` function, look at the returned object's `build.rollupOptions.input` and add your entry point using the others as a reference. With django_vite in debug mode, this step is not necessary, but if you skip it the production version won't have access to your components.
+- In your django template, load the django_vite tags with `{% load django_vite %}`, link your entry point with `{% vite_asset 'your_page/your_page_entry.tsx' %}`. 
+  - If your template extends `tapir/core/templates/core/base.html` (you probably want that to have the side menu and top bar), that's all you need to do. 
+  - If your template doesn't extend `base.html`, you'll need to add the following tags to your `<head>`: `{% javascript_environment_variables %} {% vite_hmr_client %} {% vite_react_refresh %}`
+
+Check that everything is setup correctly by editing your react components: the changes should be visible in the browser right after your save your files. 
+
+If you want to create a new page instead of updating an existing Django template, create a Django TemplateView with a simple template and put your entry point in that template. See `tapir.welcomedesk.views.WelcomeDeskSearchView` and `tapir/welcomedesk/templates/welcomedesk/welcome_desk_search.html` for simple examples.

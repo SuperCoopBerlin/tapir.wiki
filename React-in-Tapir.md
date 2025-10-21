@@ -4,7 +4,7 @@ Since we only started including React quite far into Tapir's development, we don
 
 We don't have many React pages yet. If you think other frontend frameworks would bring significant benefits, it may still be time to switch. Feel free to present your arguments :)
 
-## How to add React to an Django template
+## How to add React to existing Django template
 - Create `tsx` file as your entry point. React files are under `src`, with one subfolder for each page. For example, the welcome desk entry point is under `src/welcome_desk/welcome_desk_entry.tsx`. Components that are specific to this page should be under the same subfolder. Generic components should be under `src/components`.
 - Add your entry point to the vite config in `vite.config.ts` (the file is at the root of the repository). In the `defineConfig` function, look at the returned object's `build.rollupOptions.input` and add your entry point using the others as a reference. With django_vite in debug mode, this step is not necessary, but if you skip it the production version won't have access to your components.
 - In your django template, load the django_vite tags with `{% load django_vite %}`, link your entry point with `{% vite_asset 'your_page/your_page_entry.tsx' %}`. 

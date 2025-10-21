@@ -37,3 +37,6 @@ Once you found your icon, you can deduce the name of the corresponding component
 
 ## API calls
 Your React page will probably need to do some API calls to the backend. See [the dedicated page](https://github.com/SuperCoopBerlin/tapir/wiki/REST-API) to learn how to create the corresponding views and how to generated typed clients automatically.
+
+## Formatting
+Format your `.tsx` files with Prettier, see https://github.com/SuperCoopBerlin/tapir/wiki/Setting-up-you-development-environment#format-your-typescript-files-with-prettier

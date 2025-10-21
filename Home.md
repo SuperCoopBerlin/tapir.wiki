@@ -52,6 +52,9 @@ We are progressively adding React for more complex or more interactive pages. Re
 ### Mobile
 Most of Tapir's frontend is not mobile friendly. The member profile displays okayish on phones, but that's about it. As with any other parts, you are very welcome to suggests improvements in that direction. The priority would go toward pages that normal members use: the member profile, the shift calendars and the stats page. Pages that are used by the member office have less priority since member office work is usually done on computers rather than phones.
 
+### Accessibility
+We have not spent the time making Tapir accessible for example for people with low vision. As with other the other themes, it is mostly a question of time and energy, but in that case it is also a question of experience. If you have accessibility needs yourself or if you have experience making pages accessible, even as a non-developer, please contact us.
+
 ## Misc
 * [Poetry/Python packages](https://github.com/SuperCoopBerlin/tapir/wiki/Python-packages-with-Poetry)
 

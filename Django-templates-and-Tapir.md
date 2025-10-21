@@ -35,6 +35,8 @@ When using `blocktranslate`, don't put any logic inside the block and avoid usin
 {% endblocktranslate %}
 ```
 
+Run `scripts/update_translation_files.sh` to update the `.po` translation files.
+
 ## Formatting
 Use `djlint` to format your template files automatically. Using our standard Docker setup, run:
 ```bash

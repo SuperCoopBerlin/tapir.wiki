@@ -17,3 +17,6 @@ If you want to create a new page instead of updating an existing Django template
 
 ## React in production
 If you followed the steps from the previous page, you don't need to build your files manually before committing. Our deployment action takes care of building the frontend files, see `.github/workflows/docker-build.yml` "Build front-end"
+
+## Hot reload on Windows
+If you are using our standard Docker setup directly under Windows, hot reloading (that is, your browser updating as soon as you save your React files without refreshing the page manually) may not work. The recommended solution is to run Docker from WSL. If that is not possible, you can instead edit the `docker-compose.yml` file, add a section `environment` to the `vite` container with `CHOKIDAR_USEPOLLING=1`. This should allow hot reloading to work, but will make make your CPU run at high load constantly.

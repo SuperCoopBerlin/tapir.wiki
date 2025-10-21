@@ -28,3 +28,9 @@ As we do in our Django templates, we also use [Bootstrap](https://getbootstrap.c
 In order to mark your strings for translation, wrap them in `gettext`: `gettext("My string")` and use them in your components normally. Since `gettext` is defined outside of the React world, you'll need to add `declare let gettext: (english_text: string) => string;` at the top of your file, after the imports.
 
 Run `scripts/update_translation_files.sh` to update the `.po` translation files
+
+## Icons
+We use [react-bootstrap-icons](https://github.com/ismamz/react-bootstrap-icons?tab=readme-ov-file) as icon library. See [this page](https://icons.getbootstrap.com/) for the list of available icons. 
+
+Once you found your icon, you can deduce the name of the corresponding component (from the readme):
+> The icon names are the PascalCase version of the original name. For those icons whose name begins with a number, the Icon prefix will be used. Examples: arrow-right → ArrowRight, 1-circle → Icon1Circle.

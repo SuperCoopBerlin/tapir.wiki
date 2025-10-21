@@ -45,9 +45,9 @@ How do we go from a feature request or a bug report to a new version being deplo
 * [Using a debugger](https://github.com/SuperCoopBerlin/tapir/wiki/Debugging-%E2%80%90-using-a-debugger)
 
 ## Frontend
-Most of our frontend is done with standard Django templates. You can find the files in the respective `templates` folders of each app, for example the member's list is at `tapir/coop/templates/coop/shareowner_list.html`. See [this dedicated page](https://github.com/SuperCoopBerlin/tapir/wiki/Django-templates-and-Tapir) about to learn more about how we use Django templates in Tapir.
+Most of our frontend is done with standard Django templates. You can find the files in the respective `templates` folders of each app, for example the member's list is at `tapir/coop/templates/coop/shareowner_list.html`. See [this dedicated page](https://github.com/SuperCoopBerlin/tapir/wiki/Django-templates-and-Tapir) to learn more about how we use Django templates in Tapir.
 
-We are progressively adding React for more complex or more interactive pages. React files are under `src`, for example the welcome desk is under `src/welcome_desk/WelcomeDeskCard.tsx`
+We are progressively adding React for more complex or more interactive pages. React files are under `src`, for example the welcome desk is under `src/welcome_desk/WelcomeDeskCard.tsx`. See [this dedicated page](https://github.com/SuperCoopBerlin/tapir/wiki/React-in-Tapir) to learn more about React in Tapir.
 
 ### Mobile
 Most of Tapir's frontend is not mobile friendly. The member profile displays okayish on phones, but that's about it. As with any other parts, you are very welcome to suggests improvements in that direction. The priority would go toward pages that normal members use: the member profile, the shift calendars and the stats page. Pages that are used by the member office have less priority since member office work is usually done on computers rather than phones.

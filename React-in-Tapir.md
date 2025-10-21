@@ -26,3 +26,5 @@ As we do in our Django templates, we also use [Bootstrap](https://getbootstrap.c
 
 ## Translations
 In order to mark your strings for translation, wrap them in `gettext`: `gettext("My string")` and use them in your components normally. Since `gettext` is defined outside of the React world, you'll need to add `declare let gettext: (english_text: string) => string;` at the top of your file, after the imports.
+
+Run `scripts/update_translation_files.sh` to update the `.po` translation files

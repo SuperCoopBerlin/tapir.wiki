@@ -19,3 +19,8 @@ We have a few tags to help standardize buttons:
  - `tapir_button_link`: for buttons that lead to another page but don't do anything. Example: the shift log button on the member profile (`tapir/shifts/templates/shifts/user_shifts_overview_tag.html:88`) takes the user the their shift account log, but doesn't apply any changes
  - `tapir_button_link_to_action`: for buttons that don't do any permanent change but that lead to such a button. Those typically open a page with a form. Example: the password change button on the member profile (`tapir/accounts/templates/accounts/user_detail.html:149`) doesn't change the password yet, but takes the user one step closer to changing it
  - `tapir_button_action`: for buttons that apply permanent changes. Typically save buttons on forms, but also any button that sends an email.
+
+## Icons
+We use [material symbols](https://fonts.google.com/icons). The font files are under `tapir/core/static/core/material-icons`. Use the link to search for available icons.
+
+If you try to use an icon from the library but it doesn't get rendered, first check that you applied the appropriate CSS class to your element (`material-icons`). If that doesn't help, the icon you are trying to use may be from a newer version of the font, you'll need to update the font files.

@@ -28,9 +28,17 @@ If you try to use an icon from the library but it doesn't get rendered, first ch
 ## Translations
 Don't forget to mark your template strings for translation with the `translate` and `blocktranslate` tags. It's OK if you don't update the translation file (`django.po`) right away, but the strings should already be marked.
 
-When using `blocktranslate`, don't put any logic inside the block and avoid using context variables directly inside the block, it makes the translation strings invalid. Instead, use `with`, for example:
+When using `blocktranslate`, don't put any logic inside the block and avoid using context variables directly inside the block, it makes the translation strings invalid. Use `with` instead, for example:
 ```jinja2
 {% blocktranslate with slot_display_name=tapir_user.shift_attendance_templates.first.slot_template.get_display_name %}
     Your regular ABCD-shift is: {{ slot_display_name }}. You will receive a reminder email in advance of your first shift.
 {% endblocktranslate %}
 ```
+
+## Formatting
+Use `djlint` to format your template files automatically. Using our standard Docker setup, run:
+```bash
+docker compose exec web poetry run djlint --reformat PATH_TO_FILE
+```
+
+If you installed the pre-commit hooks (see [this page](https://github.com/SuperCoopBerlin/tapir/wiki/Setting-up-you-development-environment#enable-pre-commit-checks)), git will block commits that contain template files that are not formatted. 

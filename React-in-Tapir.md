@@ -34,3 +34,6 @@ We use [react-bootstrap-icons](https://github.com/ismamz/react-bootstrap-icons?t
 
 Once you found your icon, you can deduce the name of the corresponding component (from the readme):
 > The icon names are the PascalCase version of the original name. For those icons whose name begins with a number, the Icon prefix will be used. Examples: arrow-right → ArrowRight, 1-circle → Icon1Circle.
+
+## API calls
+Your React page will probably need to do some API calls to the backend. See [the dedicated page](https://github.com/SuperCoopBerlin/tapir/wiki/REST-API) to learn how to create the corresponding views and how to generated typed clients automatically.
